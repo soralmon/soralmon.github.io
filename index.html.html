@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPITHAK Tanathorn // PROFILE</title>
+<meta name="description" content="Tanathorn Supithak: control engineer working on optimization-based control with stability guarantees, from linear systems to open quantum systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #0b0e14;
+    --panel:     #12161f;
+    --panel-2:   #171c27;
+    --border:    #3a4a5c;
+    --border-lo: #232c39;
+    --cyan:      #7fe7e0;
+    --teal:      #22b3a8;
+    --gold:      #d8b26e;
+    --text:      #e8ecf1;
+    --text-mid:  #9aa4b2;
+    --text-dim:  #6b7686;
+    --danger:    #e2726e;
+
+    --f-pixel: 'Press Start 2P', monospace;
+    --f-body:  'Space Grotesk', sans-serif;
+    --f-mono:  'JetBrains Mono', monospace;
+
+    /* stepped "pixel" corners: outer edge and inner fill */
+    --clip-o: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px));
+    --clip-i: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+    --dither: repeating-conic-gradient(rgba(255,255,255,.022) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--f-body);
+    overflow-x:hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'><polygon points='0,0 12,6 0,12' fill='%237fe7e0' stroke='%230b0e14' stroke-width='1'/></svg>") 2 6, auto;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; }
+  ::selection{ background:var(--cyan); color:#0b0e14; }
+  svg{ display:block; }
+
+  /* ---------- scanline atmosphere ---------- */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:9998;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- twinkling pixel stars ---------- */
+  #stars{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  #stars i{ position:absolute; width:2px; height:2px; background:#bfeee9; opacity:.12; animation:twinkle 4s steps(4) infinite; }
+  #stars i.big{ width:4px; height:4px; background:#f3dca0; }
+  @keyframes twinkle{ 0%,100%{ opacity:.08; } 50%{ opacity:.65; } }
+
+  /* ================= PIXEL WINDOWS ================= */
+  .px{ position:relative; isolation:isolate; --pxb:var(--border-lo); --pxf:var(--panel); }
+  .px::before, .px::after{ content:""; position:absolute; pointer-events:none; transition:background-color 120ms steps(2); }
+  .px::before{ inset:0; background:var(--pxb); clip-path:var(--clip-o); z-index:-2; }
+  .px::after{ inset:2px; background:var(--dither), var(--pxf); clip-path:var(--clip-i); z-index:-1; }
+
+  .win{ --pxb:var(--border); padding:14px 16px; filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5)); }
+  .win-title{
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:1px; color:var(--text-dim);
+    padding-bottom:10px; margin-bottom:10px; border-bottom:2px solid var(--border-lo);
+  }
+
+  /* ================= LOADING SCREEN ================= */
+  #boot{
+    position:fixed; inset:0; background:#000; z-index:9999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;
+    transition:clip-path 900ms steps(9);
+    clip-path:circle(150% at 50% 50%);
+  }
+  #boot.wipe{ clip-path:circle(0% at 50% 50%); }
+
+  .crystal{ animation:float 1.2s steps(2) infinite, glow 1.2s steps(2) infinite; }
+  @keyframes float{ 50%{ transform:translateY(-6px); } }
+  @keyframes glow{ 0%,100%{ filter:drop-shadow(0 0 4px rgba(127,231,224,.25)); } 50%{ filter:drop-shadow(0 0 14px rgba(127,231,224,.6)); } }
+
+  .boot-label{ font-family:var(--f-pixel); font-size:10px; letter-spacing:2px; color:var(--text-dim); }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .atb-track{ width:220px; height:10px; background:var(--panel-2); border:2px solid var(--border); position:relative; overflow:hidden; }
+  .atb-fill{ height:100%; width:0%; background:linear-gradient(90deg, #2c6e6a, var(--cyan)); transition:width 120ms steps(2); }
+  .atb-ticks{ position:absolute; inset:0; background:repeating-linear-gradient(to right, transparent 0 18px, rgba(0,0,0,.55) 18px 20px); pointer-events:none; }
+
+  #boot-press{ opacity:0; color:var(--gold); font-size:9px; pointer-events:none; }
+  #boot-press.show{ opacity:1; animation:blink 1.1s steps(1) infinite; pointer-events:auto; }
+
+  /* ================= LAYOUT ================= */
+  #site{ opacity:0; min-height:100vh; position:relative; z-index:1; }
+  #site.in{ opacity:1; transition:opacity 500ms steps(5) 100ms; }
+
+  .shell{ display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+
+  /* ---- sidebar / command window ---- */
+  .sidebar{
+    position:sticky; top:0; height:100vh;
+    border-right:2px solid var(--border-lo);
+    padding:28px 20px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    background:var(--dither), linear-gradient(180deg, var(--panel), var(--bg));
+  }
+
+  .brand{ display:flex; align-items:center; gap:10px; margin-bottom:36px; }
+  .brand-mark{ cursor:pointer; }
+  .brand-mark.hop{ animation:hop 420ms steps(3); }
+  @keyframes hop{ 50%{ transform:translateY(-8px); } }
+  .brand-name{ font-family:var(--f-pixel); font-size:10px; letter-spacing:1px; color:var(--text); }
+
+  .menu-window{ --pxb:var(--border); padding:14px 0; filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5)); }
+  .menu-title{
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:1px; color:var(--text-dim);
+    padding:0 14px 10px; border-bottom:2px solid var(--border-lo); margin-bottom:6px;
+  }
+
+  .nav-item{
+    display:flex; align-items:center; gap:8px; padding:9px 14px;
+    font-family:var(--f-mono); font-size:13px; color:var(--text-dim);
+    cursor:pointer; position:relative;
+  }
+  .nav-item .cursor{ width:10px; opacity:0; transition:opacity 100ms steps(1); }
+  .nav-item:hover{ color:var(--text); }
+  .nav-item:hover .cursor{ opacity:.45; }
+  .nav-item.active{ color:var(--text); }
+  .nav-item.active .cursor{ opacity:1; animation:bob .6s steps(2) infinite; }
+  @keyframes bob{ 50%{ transform:translateX(-3px); } }
+
+  .status-block{
+    font-family:var(--f-mono); font-size:11px; color:var(--text-dim);
+    border-top:2px solid var(--border-lo); padding-top:16px; line-height:1.9;
+  }
+  .status-block .row{ display:flex; justify-content:space-between; gap:10px; }
+  .status-block .v{ color:var(--cyan); text-align:right; }
+  .hp-bar{ height:8px; background:var(--panel-2); border:2px solid var(--border-lo); margin:6px 0 10px; }
+  .hp-fill{ height:100%; width:100%; background:repeating-linear-gradient(to right, var(--cyan) 0 6px, #2c8f88 6px 8px); }
+
+  /* ---- main content ---- */
+  .content{ padding:80px 64px 120px; max-width:840px; }
+  section{ padding-bottom:104px; scroll-margin-top:40px; }
+
+  .eyebrow{
+    font-family:var(--f-pixel); font-size:9px; letter-spacing:2px; color:var(--gold);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::after{ content:""; flex:1; height:2px; background:repeating-linear-gradient(to right, var(--border-lo) 0 6px, transparent 6px 10px); }
+
+  h1{
+    font-family:var(--f-body); font-weight:700;
+    font-size:clamp(32px, 5vw, 52px); line-height:1.1; letter-spacing:-0.5px;
+    margin-bottom:26px;
+  }
+  h1 .accent{ color:var(--cyan); }
+
+  h2{ font-family:var(--f-body); font-weight:600; font-size:26px; margin-bottom:24px; }
+
+  /* ---- intro dialogue box ---- */
+  .dlg{ --pxb:var(--border); --pxf:#10151e; padding:24px 22px 26px; margin:14px 0 30px; max-width:62ch; cursor:pointer; filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5)); }
+  .dlg-name{
+    position:absolute; top:-12px; left:16px; z-index:1;
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:1px; color:var(--bg);
+    background:var(--gold); padding:5px 8px 4px;
+  }
+  .dlg p{ font-size:17px; color:#b7c0cc; line-height:1.7; }
+  .dlg .next{ position:absolute; right:14px; bottom:8px; opacity:0; }
+  .dlg.done .next{ opacity:1; animation:blink 1s steps(1) infinite; }
+  .todo{ color:var(--danger) !important; font-family:var(--f-mono); font-size:13px !important; }
+
+  .tag-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .tag{ font-family:var(--f-mono); font-size:12px; color:var(--text-dim); border:2px solid var(--border-lo); padding:4px 9px; }
+
+  /* ================= CARDS ================= */
+  .card{
+    padding:20px 22px; margin-bottom:14px;
+    filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5));
+    transition:transform 120ms steps(2), filter 120ms steps(2);
+  }
+  .card:hover{ --pxb:var(--border); transform:translate(-2px,-2px); filter:drop-shadow(6px 6px 0 rgba(0,0,0,.55)); }
+  .card.project{ --pxb:#2a5552; --pxf:#111a21; }
+  .card.project:hover{ --pxb:#3f8580; }
+  .card .meta{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+  .card h3{ font-size:16.5px; font-weight:600; line-height:1.4; }
+  .card .yr{ font-family:var(--f-mono); font-size:12px; color:var(--text-dim); white-space:nowrap; }
+  .card .org{ font-size:13.5px; color:#8b95a3; margin-top:6px; line-height:1.5; }
+  .card .org strong{ color:var(--text); font-weight:600; }
+  .card p{ color:var(--text-mid); font-size:14.5px; margin-top:8px; line-height:1.6; max-width:62ch; }
+  .card .note{ font-style:italic; font-size:14px; }
+  .card .stack{ margin-top:12px; display:flex; gap:12px; flex-wrap:wrap; }
+  .card .stack span{ font-family:var(--f-mono); font-size:11px; color:var(--cyan); }
+  .card .links{ margin-top:10px; }
+  .card .links a{ font-family:var(--f-mono); font-size:12px; color:var(--cyan); }
+  .card .links a:hover{ text-decoration:underline; }
+
+  .chip{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:1px; color:var(--text);
+    background:var(--panel-2); padding:5px 8px 4px;
+  }
+  .chip i{ display:inline-block; width:8px; height:8px; background:var(--k); box-shadow:0 0 0 2px rgba(0,0,0,.45); }
+  .badge{
+    display:inline-block; vertical-align:middle; margin-left:8px;
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:1px; color:var(--gold);
+    border:2px solid var(--gold); padding:4px 6px 3px; white-space:nowrap;
+  }
+
+  .enter{ animation:enter 280ms steps(4) backwards; }
+  @keyframes enter{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
+
+  /* ================= SORT COMMAND WINDOW ================= */
+  .cmd-window{ margin-bottom:30px; }
+  .cmd-options{ display:flex; flex-wrap:wrap; gap:4px 26px; padding:2px 0 8px; }
+  .opt{
+    position:relative; background:none; border:0; cursor:pointer;
+    font-family:var(--f-pixel); font-size:10px; letter-spacing:1px; color:var(--text-dim);
+    padding:10px 6px 10px 24px;
+  }
+  .opt .ptr{ position:absolute; left:2px; top:50%; margin-top:-7px; opacity:0; }
+  .opt.at .ptr{ opacity:1; animation:bob .6s steps(2) infinite; }
+  .opt.at{ color:var(--text); }
+  .opt[aria-checked="true"]{ color:var(--gold); }
+  .opt:focus-visible{ outline:2px dashed var(--cyan); outline-offset:2px; }
+  .opt.confirm{ animation:blink 120ms steps(1) 3; }
+  .cmd-help{ font-family:var(--f-mono); font-size:12px; color:var(--text-mid); border-top:2px solid var(--border-lo); padding-top:10px; min-height:30px; }
+
+  /* ---- by research ---- */
+  .quest{ margin-bottom:34px; }
+  .quest-tag{ display:flex; align-items:center; gap:10px; font-family:var(--f-pixel); font-size:9px; letter-spacing:1px; color:var(--gold); margin-bottom:14px; }
+  .children{ margin-left:18px; padding:4px 0 0 26px; border-left:2px dashed var(--border); }
+  .child{ position:relative; }
+  .child::before{ content:""; position:absolute; left:-26px; top:26px; width:20px; height:2px; background:var(--border); }
+
+  /* ---- by category ---- */
+  .cat{ margin-bottom:34px; }
+  .cat-head{ display:flex; align-items:center; gap:10px; font-family:var(--f-pixel); font-size:9px; letter-spacing:1px; color:var(--gold); margin-bottom:14px; }
+  .cat-head .count{ color:var(--text-dim); }
+
+  /* ---- by timeline ---- */
+  .tl{ position:relative; padding-left:28px; }
+  .tl::before{ content:""; position:absolute; left:7px; top:10px; bottom:0; border-left:2px dashed var(--border); }
+  .tl-year{ position:relative; display:flex; align-items:center; gap:12px; margin:28px 0 14px -28px; font-family:var(--f-pixel); font-size:11px; color:var(--gold); }
+  .tl-year:first-child{ margin-top:0; }
+  .tl-item{ position:relative; }
+  .tl-item .node{ position:absolute; left:-24px; top:24px; width:8px; height:8px; background:var(--k); box-shadow:0 0 0 2px var(--bg); z-index:2; }
+
+  /* ================= EDUCATION / HONORS ================= */
+  .honors ul{ list-style:none; }
+  .honors li{ display:flex; align-items:baseline; gap:10px; padding:7px 0; font-size:14px; color:#c4cbd4; }
+  .honors li .gemi{ flex:none; transform:translateY(2px); }
+  .honors li .y{ margin-left:auto; font-family:var(--f-mono); font-size:12px; color:var(--text-dim); white-space:nowrap; padding-left:12px; }
+
+  /* ================= SKILLS ================= */
+  .skills-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .radar{ position:relative; width:min(300px, 100%); aspect-ratio:1; margin:4px auto 0; }
+  .radar canvas{ width:100%; height:100%; image-rendering:crisp-edges; image-rendering:pixelated; }
+  .axis{
+    position:absolute; transform:translate(-50%,-50%);
+    background:none; border:0; cursor:pointer; padding:4px;
+    font-family:var(--f-pixel); font-size:8px; letter-spacing:.5px; color:#c4cbd4; white-space:nowrap;
+  }
+  .axis:hover, .axis.on, .axis:focus-visible{ color:var(--gold); outline:none; }
+  .radar-read{ font-family:var(--f-mono); font-size:12px; color:var(--text-mid); text-align:center; margin-top:8px; min-height:18px; }
+  .radar-note{ font-family:var(--f-pixel); font-size:7px; letter-spacing:1px; color:var(--text-dim); text-align:center; margin-top:6px; }
+
+  .stat-table{ width:100%; border-collapse:collapse; }
+  .stat-table th{ text-align:left; font-weight:500; font-size:13.5px; color:#c4cbd4; padding:7px 8px 7px 0; }
+  .stat-table td{ padding:7px 0; }
+  .stat-table td.num{ font-family:var(--f-mono); font-size:12px; color:var(--text-dim); text-align:right; padding-left:8px; white-space:nowrap; }
+  .stat-table tr.on th{ color:var(--gold); }
+  .pips{ display:flex; gap:3px; }
+  .pips i{ width:10px; height:10px; background:var(--border-lo); }
+  .pips i.f{ background:var(--teal); box-shadow:inset -2px -2px 0 rgba(0,0,0,.25); }
+
+  .tools{ margin-top:18px; }
+  .tools .tag-row{ gap:8px; }
+  .tools .tag{ color:#c4cbd4; }
+
+  .langs{ margin-top:18px; }
+  .lang{ display:grid; grid-template-columns:auto 110px 1fr; align-items:center; gap:12px; padding:8px 0; }
+  .lang + .lang{ border-top:2px dashed var(--border-lo); }
+  .lang .n{ font-weight:600; font-size:15px; }
+  .lang .lv{ font-size:13.5px; color:var(--text-mid); }
+  .lang .lv b{ color:var(--cyan); font-family:var(--f-mono); font-weight:500; font-size:12px; margin-left:6px; white-space:nowrap; }
+
+  /* ================= CONTACT ================= */
+  .cmd-list{ display:flex; flex-direction:column; border-top:2px solid var(--border-lo); }
+  .cmd{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 4px; border-bottom:2px solid var(--border-lo);
+    font-family:var(--f-mono); font-size:15px;
+  }
+  .cmd:hover{ color:var(--cyan); }
+  .cmd .arrow{ color:var(--text-dim); font-size:13px; }
+
+  footer{ padding:30px 64px 60px; font-family:var(--f-mono); font-size:11px; color:var(--text-dim); position:relative; z-index:1; }
+
+  /* ---------- floating RPG pointer ---------- */
+  #pointer{ position:absolute; left:0; top:0; z-index:50; pointer-events:none; opacity:0; transition:transform 90ms steps(2); }
+  #pointer.on{ opacity:1; }
+  #pointer svg{ animation:bob .6s steps(2) infinite; }
+
+  /* ---------- view switching ---------- */
+  body[data-view="timeline"] #experience,
+  body[data-view="timeline"] .nav-item[data-target="experience"]{ display:none; }
+
+  /* ---------- konami easter egg ---------- */
+  #egg{
+    position:fixed; inset:0; background:rgba(6,8,12,.92); z-index:9997;
+    display:none; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+    text-align:center; padding:24px;
+  }
+  #egg.show{ display:flex; }
+  #egg .box{ --pxb:var(--gold); padding:36px 40px; max-width:380px; }
+  #egg .orb2{ display:flex; justify-content:center; margin-bottom:18px; animation:float 1s steps(2) infinite; }
+  #egg h3{ font-family:var(--f-pixel); font-size:11px; color:var(--gold); letter-spacing:1px; margin-bottom:14px; }
+  #egg p{ font-size:13.5px; color:#c4cbd4; line-height:1.7; margin-bottom:20px; }
+  #egg button{ font-family:var(--f-mono); font-size:12px; background:transparent; border:2px solid var(--border); color:var(--text); padding:8px 18px; cursor:pointer; }
+  #egg button:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .flash{ position:fixed; inset:0; background:#fff; z-index:9996; opacity:0; pointer-events:none; }
+  .flash.go{ animation:flashfire 260ms steps(3); }
+  @keyframes flashfire{ 0%{ opacity:.9; } 100%{ opacity:0; } }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 860px){
+    .shell{ grid-template-columns:1fr; min-height:0; }
+    .sidebar{ position:relative; height:auto; padding:16px 18px; }
+    .sidebar > div{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    .sidebar .status-block{ display:none; }
+    .brand{ margin-bottom:0; margin-right:12px; }
+    .menu-window{ padding:6px 0; display:flex; flex-wrap:wrap; }
+    .menu-title{ display:none; }
+    .nav-item{ padding:8px 10px; font-size:12px; }
+    .content{ padding:48px 22px 90px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .lang{ grid-template-columns:auto 1fr; }
+    .lang .lv{ grid-column:2; }
+    .lang .lang-name{ grid-column:2; }
+    .opt{ font-size:9px; }
+    footer{ padding:24px 22px 50px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body data-view="research">
+
+  <div id="stars" aria-hidden="true"></div>
+
+  <!-- ============ LOADING / BOOT SCREEN ============ -->
+  <div id="boot">
+    <div class="crystal" data-sprite="crystal:5"></div>
+    <div class="boot-label" id="boot-text">LOADING PROFILE.DAT</div>
+    <div class="atb-track">
+      <div class="atb-fill" id="atb-fill"></div>
+      <div class="atb-ticks"></div>
+    </div>
+    <div class="boot-label" id="boot-press">PRESS ANYWHERE TO CONTINUE</div>
+  </div>
+
+  <div class="flash" id="flash"></div>
+
+  <!-- ============ MAIN SITE ============ -->
+  <div id="site">
+    <div class="shell">
+
+      <!-- sidebar / command window -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <div class="brand-mark" id="logo" data-sprite="crystal:2"></div>
+            <div class="brand-name">T.SUPITHAK</div>
+          </div>
+
+          <nav class="menu-window px">
+            <div class="menu-title">MAIN MENU</div>
+            <a class="nav-item active" href="#profile" data-target="profile"><span class="cursor" data-sprite="arrowc:2"></span>PROFILE</a>
+            <a class="nav-item" href="#education" data-target="education"><span class="cursor" data-sprite="arrowc:2"></span>EDUCATION</a>
+            <a class="nav-item" href="#research" data-target="research"><span class="cursor" data-sprite="arrowc:2"></span>RESEARCH</a>
+            <a class="nav-item" href="#experience" data-target="experience"><span class="cursor" data-sprite="arrowc:2"></span>EXPERIENCE</a>
+            <a class="nav-item" href="#skills" data-target="skills"><span class="cursor" data-sprite="arrowc:2"></span>SKILLS</a>
+            <a class="nav-item" href="#contact" data-target="contact"><span class="cursor" data-sprite="arrowc:2"></span>CONTACT</a>
+          </nav>
+        </div>
+
+        <div class="status-block">
+          <div class="row"><span>CLASS</span><span class="v">CONTROL ENG.</span></div>
+          <div class="row"><span>HP</span><span class="v">100/100</span></div>
+          <div class="hp-bar"><div class="hp-fill"></div></div>
+          <div class="row"><span>BASE</span><span class="v">TOKYO,&nbsp;JP</span></div>
+          <div class="row"><span>PAPERS</span><span class="v">3</span></div>
+          <div class="row"><span>LANG</span><span class="v">TH&nbsp;·&nbsp;EN&nbsp;·&nbsp;JA</span></div>
+        </div>
+      </aside>
+
+      <!-- main content -->
+      <main class="content">
+
+        <!-- ===== PROFILE ===== -->
+        <section id="profile">
+          <div class="eyebrow" data-label="PROFILE">001 // PROFILE</div>
+          <h1>Tanathorn Supithak<br><span class="accent">control</span>, optimization &amp; quantum systems.</h1>
+
+          <div class="dlg px" id="intro-box" title="Click to skip">
+            <div class="dlg-name">TANATHORN</div>
+            <!-- Replace this placeholder with your own 2 to 3 sentences, and remove class="todo". -->
+            <p id="intro-text" class="todo">[YOUR INTRO HERE: 2 to 3 sentences in your own words about what you work on and why.]</p>
+            <span class="next" data-sprite="down:2"></span>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Robust Control</span>
+            <span class="tag">Convex Optimization</span>
+            <span class="tag">Lyapunov Stability</span>
+            <span class="tag">Open Quantum Systems</span>
+            <span class="tag">FPGA</span>
+            <span class="tag">Tokyo, JP</span>
+          </div>
+        </section>
+
+        <!-- ===== EDUCATION ===== -->
+        <section id="education">
+          <div class="eyebrow" data-label="EDUCATION">002 // EDUCATION</div>
+          <h2>Education</h2>
+
+          <article class="card px">
+            <div class="meta"><span class="chip" style="--k:#9ad0f5"><i></i>M.S.</span><span class="yr">2022 – 2024</span></div>
+            <h3>Master of Information Science and Technology</h3>
+            <div class="org">The University of Tokyo · Department of Information Physics and Computing</div>
+            <p>Advisor: Prof. Koji Tsumura · Research Student, 2021 – 2022 · Japanese Government (MEXT) Scholarship</p>
+          </article>
+
+          <article class="card px">
+            <div class="meta"><span class="chip" style="--k:#9ad0f5"><i></i>B.ENG.</span><span class="yr">2017 – 2021</span></div>
+            <h3>Bachelor of Engineering in Electrical Engineering <span class="badge">FIRST-CLASS HONORS</span></h3>
+            <div class="org">Chulalongkorn University · GPAX 3.83 / 4.00</div>
+            <p>Research advisor: Prof. David Banjerdpongchai</p>
+          </article>
+
+          <div class="win honors px">
+            <div class="win-title">HONORS</div>
+            <ul>
+              <li><span class="gemi" data-sprite="gem:2"></span>Japanese Government (MEXT) Scholarship<span class="y">2021 – 2024</span></li>
+              <li><span class="gemi" data-sprite="gem:2"></span>First-Class Honors, Chulalongkorn University<span class="y">2021</span></li>
+              <li><span class="gemi" data-sprite="gem:2"></span>Best Paper Award, ICA-SYMP 2021<span class="y">2021</span></li>
+              <li><span class="gemi" data-sprite="gem:2"></span>Honorable Mention, 3rd Digital Design with FPGA Camp<span class="y">2020</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== RESEARCH, PAPERS, TALKS ===== -->
+        <section id="research">
+          <div class="eyebrow" data-label="RESEARCH">003 // RESEARCH</div>
+          <h2>Quest log</h2>
+
+          <div class="win cmd-window px">
+            <div class="win-title">SORT</div>
+            <div class="cmd-options" role="radiogroup" aria-label="Sort research, papers and talks">
+              <button class="opt" role="radio" aria-checked="true" data-view="research"><span class="ptr" data-sprite="arrow:2"></span>BY RESEARCH</button>
+              <button class="opt" role="radio" aria-checked="false" data-view="category"><span class="ptr" data-sprite="arrow:2"></span>BY CATEGORY</button>
+              <button class="opt" role="radio" aria-checked="false" data-view="timeline"><span class="ptr" data-sprite="arrow:2"></span>BY TIMELINE</button>
+            </div>
+            <div class="cmd-help" id="cmd-help" aria-live="polite"></div>
+          </div>
+
+          <div id="records"></div>
+        </section>
+
+        <!-- ===== EXPERIENCE (hidden in timeline view, where it is merged in) ===== -->
+        <section id="experience">
+          <div class="eyebrow" data-label="EXPERIENCE">004 // EXPERIENCE</div>
+          <h2>Experience</h2>
+          <div id="exp-list"></div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section id="skills">
+          <div class="eyebrow" data-label="SKILLS">005 // SKILLS</div>
+          <h2>Status</h2>
+
+          <div class="skills-grid">
+            <div class="win px">
+              <div class="win-title">STATUS</div>
+              <div class="radar" id="radar">
+                <canvas id="radar-canvas" width="100" height="100" aria-hidden="true"></canvas>
+              </div>
+              <div class="radar-read" id="radar-read" aria-live="polite">Hover a stat to read it.</div>
+              <div class="radar-note">SELF-ASSESSED · LEVEL 0–5</div>
+            </div>
+
+            <div class="win px">
+              <div class="win-title">STATS</div>
+              <table class="stat-table">
+                <caption class="sr-only" style="position:absolute;left:-9999px">Skill levels, self-assessed, 0 to 5</caption>
+                <tbody id="stat-rows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="win tools px">
+            <div class="win-title">TOOLS</div>
+            <div class="tag-row">
+              <span class="tag">MATLAB &amp; Simulink</span>
+              <span class="tag">Python</span>
+              <span class="tag">C++</span>
+              <span class="tag">Verilog HDL</span>
+              <span class="tag">CVX</span>
+              <span class="tag">QuestaSim</span>
+              <span class="tag">LTspice</span>
+            </div>
+          </div>
+
+          <div class="win langs px">
+            <div class="win-title">LANGUAGES</div>
+            <div class="lang"><span data-sprite="orb:2"></span><span class="n">Thai</span><span class="lv">Native</span></div>
+            <div class="lang"><span data-sprite="orb:2"></span><span class="n">English</span><span class="lv">Professional working proficiency <b>TOEFL iBT 100</b></span></div>
+            <div class="lang"><span data-sprite="orb:2"></span><span class="n">Japanese</span><span class="lv">Working proficiency <b>JLPT N2</b></span></div>
+          </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact">
+          <div class="eyebrow" data-label="CONTACT">006 // CONTACT</div>
+          <h2>Party invite</h2>
+          <div class="cmd-list">
+            <!-- TODO: put in the email, profile links and CV file you want public -->
+            <a class="cmd" href="mailto:YOUR_EMAIL_HERE">EMAIL <span class="arrow">↗</span></a>
+            <a class="cmd" href="https://scholar.google.com/" target="_blank" rel="noopener">GOOGLE SCHOLAR <span class="arrow">↗</span></a>
+            <a class="cmd" href="https://github.com/" target="_blank" rel="noopener">GITHUB <span class="arrow">↗</span></a>
+            <a class="cmd" href="https://www.linkedin.com/" target="_blank" rel="noopener">LINKEDIN <span class="arrow">↗</span></a>
+            <a class="cmd" href="cv.pdf" target="_blank" rel="noopener">CV.PDF <span class="arrow">↗</span></a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>© 2026 Tanathorn Supithak. Psst, try the Konami code.</footer>
+  </div>
+
+  <!-- ============ EASTER EGG MODAL ============ -->
+  <div id="egg">
+    <div class="box px">
+      <div class="orb2" data-sprite="orb:5"></div>
+      <h3>RARE ITEM FOUND</h3>
+      <p>You found a hidden orb: <strong>Curiosity</strong>. Thanks for poking around.
+      Feel free to reach out and say hi.</p>
+      <button id="egg-close">CLOSE</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const params = new URLSearchParams(location.search);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+  /* =====================================================================
+     DATA. Edit here: everything in the sortable section comes from these lists.
+     ===================================================================== */
+
+  // Skill levels for the hexagon chart, 0 to 5. PLACEHOLDERS: set your own.
+  const STATS = [
+    { name: 'Control Theory',  short: 'CONTROL',  level: 5 },
+    { name: 'Optimization',    short: 'OPTIM.',   level: 4 },
+    { name: 'Quantum Systems', short: 'QUANTUM',  level: 3 },
+    { name: 'Teaching',        short: 'TEACHING', level: 4 },
+    { name: 'Software',        short: 'SOFTWARE', level: 3 },
+    { name: 'FPGA / Hardware', short: 'HARDWARE', level: 4 },
+  ];
+
+  const KIND = {
+    research: { label: 'RESEARCH',  color: '#7fe7e0' },
+    paper:    { label: 'PAPER',     color: '#d8b26e' },
+    talk:     { label: 'TALK',      color: '#b49cf0' },
+    work:     { label: 'WORK',      color: '#e2726e' },
+    teaching: { label: 'TEACHING',  color: '#8fd694' },
+    camp:     { label: 'CAMP',      color: '#f29fc5' },
+    edu:      { label: 'EDUCATION', color: '#9ad0f5' },
+  };
+
+  const PROJECTS = [
+    { id: 'ms', kind: 'research', date: '2021-10', years: '2021 – 2024', quest: 'M.S. RESEARCH',
+      title: 'Robust dissipative coding in quantum systems under thermal noise',
+      org: 'The University of Tokyo · Advisor: Prof. Koji Tsumura',
+      desc: 'Analyzed the robustness of dissipative quantum coding under thermal noise. Using Lyapunov-based methods, derived conditions under which the quantum state converges to a target state and gave bounds on the neighborhood of stability, validated by numerical simulation for entangled and unentangled states.',
+      tags: ['Lyapunov methods', 'Open quantum systems', 'Quantum control'] },
+    { id: 'ug', kind: 'research', date: '2020-08', years: '2020 – 2021', quest: 'B.ENG. RESEARCH',
+      title: 'Multi-objective two-stage compensator design for linear systems',
+      org: 'Chulalongkorn University · Advisor: Prof. David Banjerdpongchai',
+      desc: "Extended our group's two-stage compensator design from SISO to MIMO linear systems with multiple objectives. Formulated the design as a convex optimization problem and validated it by numerical simulation on a binary distillation column model.",
+      tags: ['Convex optimization', 'Q-parameterization', 'CVX'] },
+  ];
+
+  const PAPERS = [
+    { kind: 'paper', project: 'ms', date: '2024-10',
+      title: 'Stability on the Robust Dissipative Coding in Quantum System for Thermal Noise',
+      authors: 'T. Supithak and K. Tsumura',
+      journal: 'IFAC-PapersOnLine', vol: 'vol. 58, pp. 427–432 (MTNS 2024)',
+      doi: '10.1016/j.ifacol.2024.10.207' },
+    { kind: 'paper', project: 'ug', date: '2023-03',
+      title: 'A Convex Optimization Approach to Multi-Objective Design of Two-stage Compensators for MIMO Linear Systems',
+      authors: 'T. Supithak and D. Banjerdpongchai',
+      journal: 'Journal of Process Control', vol: 'vol. 123, pp. 123–130',
+      doi: '10.1016/j.jprocont.2023.01.016' },
+    { kind: 'paper', project: 'ug', date: '2021-08',
+      title: 'Convex Optimization Approach to Multi-Objective Design of Two-Stage Compensators for Linear Systems',
+      authors: 'T. Supithak, N. Wongyimyong, K. Yamada, and D. Banjerdpongchai',
+      journal: 'Engineering Journal', vol: 'vol. 25, no. 8, pp. 153–162',
+      doi: '10.4186/ej.2021.25.8.153', badge: 'BEST PAPER AWARD' },
+  ];
+
+  const TALKS = [
+    { kind: 'talk', project: 'ms', date: '2024-08', title: 'MTNS 2024',
+      where: 'University of Cambridge, UK',
+      note: 'Stability on the Robust Dissipative Coding in Quantum System for Thermal Noise' },
+    { kind: 'talk', project: 'ug', date: '2021-09', title: 'SICE Annual Conference 2021',
+      where: 'Online',
+      note: 'A Convex Optimization Design of Two-Stage Compensators with Multi-Objectives Criteria for MIMO Linear Systems' },
+    { kind: 'talk', project: 'ug', date: '2021-05', title: 'ICA SP-CON 2021',
+      where: 'Online · senior project',
+      note: 'Design of Two-Stage Compensators with Multi-Objectives for Binary Distillation Column' },
+    { kind: 'talk', project: 'ug', date: '2021-01', title: 'ICA-SYMP 2021',
+      where: 'Bangkok, Thailand',
+      note: 'Convex Optimization Approach to Multi-Objective Design of Two-Stage Compensators for Linear Systems' },
+  ];
+
+  const EXPERIENCE = [
+    { kind: 'work', date: '2024-12', years: '2024 – present', title: 'Hardware and Software Engineer',
+      org: 'Castrico Co., Ltd., Tokyo',
+      desc: "Lead the company's R&D project on an AI-based image processing system on FPGA, as both project manager and engineer. Proposed the project and am responsible for its architecture, implementation, and planning. Develop the FPGA hardware, SoC firmware, and AI models. Mentored junior engineers and interns, and worked on PC software (front end and back end).",
+      tags: ['FPGA', 'SoC firmware', 'AI models'] },
+    { kind: 'work', date: '2020-06', years: '2020', title: 'Engineering Intern',
+      org: 'Yip In Tsoi & Co., Ltd., Bangkok',
+      desc: 'Worked on IoT-based PM2.5 detection devices and systems, including circuit simulation, hardware and firmware development for embedded systems.' },
+    { kind: 'camp', date: '2019-12', years: '2019 – 2020', title: '3rd Digital Design with FPGA Camp',
+      org: 'Faculty of Engineering, Chulalongkorn University', badge: 'HONORABLE MENTION',
+      desc: 'Designed a memory access unit, a serial transmission module, and an HDMI output module in Verilog, and implemented them on an FPGA board.' },
+    { kind: 'camp', date: '2019-05', years: '2019', title: '12th Thailand Robot Design Camp (RDC 2019)',
+      org: 'MTEC, NSTDA, Bangkok',
+      desc: 'Designed and implemented a line-following robot using PID control, and developed a mechanical pick-and-place system for round object manipulation.' },
+    { kind: 'teaching', date: '2017-03', years: '2017 – 2021', title: 'Part-time Tutor',
+      org: 'Freelance, Bangkok',
+      desc: 'Taught undergraduate engineering students linear control theory, calculus and physics, and prepared high school students for university entrance examinations in mathematics. Designed the teaching materials and strategies for each student.' },
+  ];
+
+  // Education entries appear only in the timeline view (the Education section is always on top).
+  const EDUCATION = [
+    { kind: 'edu', date: '2022-10', years: '2022 – 2024', title: 'Master of Information Science and Technology',
+      org: 'The University of Tokyo · MEXT Scholarship' },
+    { kind: 'edu', date: '2021-10', years: '2021 – 2022', title: 'Research Student', org: 'The University of Tokyo' },
+    { kind: 'edu', date: '2017-08', years: '2017 – 2021', title: 'Bachelor of Engineering in Electrical Engineering',
+      org: 'Chulalongkorn University · First-Class Honors' },
+  ];
+
+  const HELP = {
+    research: 'Each research project with its own papers and talks.',
+    category: 'Research, papers and talks, each in its own list.',
+    timeline: 'Everything in time order, including education and work.',
+  };
+
+  /* =====================================================================
+     PIXEL SPRITES (drawn as crisp SVG rectangles)
+     ===================================================================== */
+  const MAPS = {
+    crystal: ['.....d.....', '....dad....', '...daabd...', '..daabbbd..', '.daabbbbcd.', 'dabbbbbbccd',
+              '.dbbbbbccd.', '..dbbbccd..', '...dbccd...', '....dcd....', '.....d.....'],
+    gem:     ['..d..', '.dad.', 'dabcd', '.dcd.', '..d..'],
+    arrow:   ['d....', 'dad..', 'dabd.', 'dabbd', 'dabd.', 'dad..', 'd....'],
+    down:    ['ddddddd', '.dbbbd.', '..dbd..', '...d...'],
+    orb:     ['..dddd..', '.daabbd.', 'dabbbbcd', 'dabbbbcd', 'dbbbbbcd', 'dbbbbccd', '.dbcccd.', '..dddd..'],
+  };
+  const PAL = {
+    cyan: { d: '#1d5c58', a: '#effffd', b: '#7fe7e0', c: '#2c8f88' },
+    gold: { d: '#6b5426', a: '#fff3cf', b: '#d8b26e', c: '#a9803f' },
+  };
+  const SPR = {
+    crystal: p => sprite(MAPS.crystal, PAL.cyan, p),
+    gem:     p => sprite(MAPS.gem, PAL.gold, p),
+    arrow:   p => sprite(MAPS.arrow, PAL.gold, p),
+    arrowc:  p => sprite(MAPS.arrow, PAL.cyan, p),
+    down:    p => sprite(MAPS.down, PAL.gold, p),
+    orb:     p => sprite(MAPS.orb, PAL.cyan, p),
+  };
+  function sprite(map, pal, px) {
+    const w = map[0].length, h = map.length;
+    let r = '';
+    map.forEach((row, y) => {
+      let x = 0;
+      while (x < w) {
+        const ch = row[x];
+        let e = x + 1;
+        while (e < w && row[e] === ch) e++;
+        if (pal[ch]) r += `<rect x="${x}" y="${y}" width="${e - x}" height="1" fill="${pal[ch]}"/>`;
+        x = e;
+      }
+    });
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * px}" height="${h * px}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`;
+  }
+  function hydrateSprites(root = document) {
+    root.querySelectorAll('[data-sprite]').forEach(el => {
+      if (el.dataset.done) return;
+      const [name, px] = el.dataset.sprite.split(':');
+      if (SPR[name]) { el.innerHTML = SPR[name](+px || 2); el.dataset.done = '1'; }
+    });
+  }
+  hydrateSprites();
+
+  /* =====================================================================
+     RENDERING
+     ===================================================================== */
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const fmt = ym => { const [y, m] = ym.split('-'); return `${MONTHS[+m - 1]} ${y}`; };
+  const byDateDesc = (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  const authors = s => esc(s).replace('T. Supithak', '<strong>T. Supithak</strong>');
+
+  function card(r, i, extra = '') {
+    const k = KIND[r.kind];
+    const chip = `<span class="chip" style="--k:${k.color}"><i></i>${k.label}</span>`;
+    const when = r.years || fmt(r.date);
+    const badge = r.badge ? ` <span class="badge">${esc(r.badge)}</span>` : '';
+    let body;
+    if (r.kind === 'paper') {
+      body = `<div class="org">${authors(r.authors)}</div>
+              <div class="org"><em>${esc(r.journal)}</em>, ${esc(r.vol)}</div>
+              <div class="links"><a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI ↗</a></div>`;
+    } else if (r.kind === 'talk') {
+      body = `<div class="org">${esc(r.where)}</div><p class="note">“${esc(r.note)}”</p>`;
+    } else {
+      body = (r.org ? `<div class="org">${esc(r.org)}</div>` : '')
+           + (r.desc ? `<p>${esc(r.desc)}</p>` : '')
+           + (r.tags ? `<div class="stack">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '');
+    }
+    const cls = r.kind === 'research' ? ' project' : '';
+    return `<article class="card px enter${cls}" style="animation-delay:${Math.min(i, 16) * 40}ms">
+      <div class="meta">${chip}<span class="yr">${esc(when)}</span></div>
+      <h3>${esc(r.title)}${badge}</h3>${body}${extra}</article>`;
+  }
+
+  function renderResearch() {
+    let i = 0;
+    return PROJECTS.map((p, qi) => {
+      const kids = [
+        ...PAPERS.filter(r => r.project === p.id).sort(byDateDesc),
+        ...TALKS.filter(r => r.project === p.id).sort(byDateDesc),
+      ];
+      return `<div class="quest">
+        <div class="quest-tag"><span data-sprite="gem:2"></span>QUEST ${String(qi + 1).padStart(2, '0')} · ${esc(p.quest)}</div>
+        ${card(p, i++)}
+        <div class="children">${kids.map(k => `<div class="child">${card(k, i++)}</div>`).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderCategory() {
+    let i = 0;
+    const groups = [['RESEARCH', PROJECTS], ['PUBLICATIONS', PAPERS], ['TALKS', TALKS]];
+    return groups.map(([name, list]) => `<div class="cat">
+        <div class="cat-head"><span data-sprite="gem:2"></span>${name} <span class="count">×${list.length}</span></div>
+        ${list.slice().sort(byDateDesc).map(r => card(r, i++)).join('')}
+      </div>`).join('');
+  }
+
+  function renderTimeline() {
+    const all = [...PROJECTS, ...PAPERS, ...TALKS, ...EXPERIENCE, ...EDUCATION].sort(byDateDesc);
+    let html = '<div class="tl">', year = '', i = 0;
+    all.forEach(r => {
+      const y = r.date.slice(0, 4);
+      if (y !== year) { year = y; html += `<div class="tl-year"><span data-sprite="gem:3"></span>${y}</div>`; }
+      html += `<div class="tl-item"><span class="node" style="--k:${KIND[r.kind].color}"></span>${card(r, i++)}</div>`;
+    });
+    return html + '</div>';
+  }
+
+  $('#exp-list').innerHTML = EXPERIENCE.slice().sort(byDateDesc).map((r, i) => card(r, i)).join('');
+  $$('#exp-list .enter').forEach(e => e.classList.remove('enter'));
+
+  /* ---------- section numbering (Experience hides in timeline view) ---------- */
+  function renumber() {
+    let n = 0;
+    $$('main section').forEach(s => {
+      if (getComputedStyle(s).display === 'none') return;
+      n++;
+      const eb = $('.eyebrow', s);
+      if (eb) eb.textContent = `${String(n).padStart(3, '0')} // ${eb.dataset.label}`;
+    });
+  }
+
+  /* ---------- sort command window ---------- */
+  const opts = $$('.opt');
+  const help = $('#cmd-help');
+  let view = params.get('view');
+  if (!HELP[view]) view = 'research';
+
+  function cursorTo(opt) {
+    opts.forEach(o => o.classList.toggle('at', o === opt));
+    help.textContent = HELP[opt.dataset.view];
+  }
+  function setView(v, animate = true) {
+    view = v;
+    document.body.dataset.view = v;
+    opts.forEach(o => {
+      const on = o.dataset.view === v;
+      o.setAttribute('aria-checked', on ? 'true' : 'false');
+      o.tabIndex = on ? 0 : -1;
+    });
+    cursorTo($(`.opt[data-view="${v}"]`));
+    const box = $('#records');
+    box.innerHTML = v === 'research' ? renderResearch() : v === 'category' ? renderCategory() : renderTimeline();
+    if (!animate) $$('.enter', box).forEach(e => e.classList.remove('enter'));
+    hydrateSprites(box);
+    renumber();
+    hidePointer(true);
+  }
+  opts.forEach((o, idx) => {
+    o.addEventListener('mouseenter', () => cursorTo(o));
+    o.addEventListener('focus', () => cursorTo(o));
+    o.addEventListener('click', () => {
+      o.classList.remove('confirm'); void o.offsetWidth; o.classList.add('confirm');
+      if (o.dataset.view !== view) setView(o.dataset.view);
+    });
+    o.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = opts[(idx + step + opts.length) % opts.length];
+      next.focus();
+      setView(next.dataset.view);
+    });
+  });
+  $('.cmd-options').addEventListener('mouseleave', () => cursorTo($(`.opt[data-view="${view}"]`)));
+
+  /* ---------- floating RPG pointer on hovered cards ---------- */
+  const pointer = document.createElement('div');
+  pointer.id = 'pointer';
+  pointer.innerHTML = SPR.arrow(3);
+  document.body.appendChild(pointer);
+  let hideT;
+  function pointAt(c) {
+    clearTimeout(hideT);
+    const r = c.getBoundingClientRect();
+    const t = `translate(${Math.round(r.left + window.scrollX - 24)}px, ${Math.round(r.top + window.scrollY + 18)}px)`;
+    if (!pointer.classList.contains('on')) {
+      pointer.style.transition = 'none';
+      pointer.style.transform = t;
+      void pointer.offsetWidth;
+      pointer.style.transition = '';
+    } else {
+      pointer.style.transform = t;
+    }
+    pointer.classList.add('on');
+  }
+  function hidePointer(now) {
+    clearTimeout(hideT);
+    if (now) { pointer.classList.remove('on'); return; }
+    hideT = setTimeout(() => pointer.classList.remove('on'), 160);
+  }
+  document.addEventListener('mouseover', e => {
+    const c = e.target.closest && e.target.closest('main .card');
+    if (c) pointAt(c); else hidePointer();
+  });
+
+  setView(view, false);
+
+  /* =====================================================================
+     HEXAGON STATUS CHART (drawn pixel by pixel on a small canvas, scaled up)
+     ===================================================================== */
+  const cv = $('#radar-canvas');
+  const ctx = cv.getContext('2d');
+  const CX = 50, CY = 50, R = 38, LABEL_R = 46;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / STATS.length;
+  const pt = (i, r) => [Math.round(CX + r * Math.cos(ang(i))), Math.round(CY + r * Math.sin(ang(i)))];
+  const clampLv = v => Math.max(0, Math.min(5, +v || 0));
+
+  function plot(x, y, c) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); }
+  function line(x0, y0, x1, y1, c, dotted) {
+    const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+    const dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy, k = 0;
+    for (;;) {
+      if (!dotted || (k++ % 2 === 0)) plot(x0, y0, c);
+      if (x0 === x1 && y0 === y1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+  }
+  function outline(pts, c, dotted) {
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; line(p[0], p[1], q[0], q[1], c, dotted); });
+  }
+  function fillPoly(pts, colorAt) {
+    const ys = pts.map(p => p[1]);
+    const y0 = Math.min(...ys), y1 = Math.max(...ys);
+    for (let y = y0; y <= y1; y++) {
+      const yc = y + 0.5, xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+        if ((ay <= yc && by > yc) || (by <= yc && ay > yc)) xs.push(ax + (yc - ay) * (bx - ax) / (by - ay));
+      }
+      xs.sort((a, b) => a - b);
+      for (let j = 0; j + 1 < xs.length; j += 2) {
+        for (let x = Math.ceil(xs[j] - 0.5); x <= Math.floor(xs[j + 1] - 0.5); x++) plot(x, y, colorAt(x, y));
+      }
+    }
+  }
+  function drawRadar(scale = 1, hi = -1) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let k = 1; k <= 5; k++) outline(STATS.map((_, i) => pt(i, R * k / 5)), k === 5 ? '#3a4a5c' : '#263040', k < 5);
+    STATS.forEach((_, i) => { const [x, y] = pt(i, R); line(CX, CY, x, y, '#263040', true); });
+    const d = STATS.map((s, i) => pt(i, R * clampLv(s.level) / 5 * scale));
+    fillPoly(d, (x, y) => ((x + y) & 1 ? '#134c48' : '#1a6862'));   // dithered fill
+    outline(d, '#22b3a8');
+    d.forEach(([x, y], i) => {
+      ctx.fillStyle = '#0b0e14'; ctx.fillRect(x - 2, y - 2, 5, 5);
+      ctx.fillStyle = i === hi ? '#d8b26e' : '#7fe7e0'; ctx.fillRect(x - 1, y - 1, 3, 3);
+    });
+  }
+
+  const radar = $('#radar');
+  const read = $('#radar-read');
+  const rows = $('#stat-rows');
+  STATS.forEach((s, i) => {
+    const a = ANGLE_LABEL(i);
+    const b = document.createElement('button');
+    b.className = 'axis';
+    b.textContent = s.short;
+    b.style.left = a[0] + '%';
+    b.style.top = a[1] + '%';
+    b.setAttribute('aria-label', `${s.name}: level ${clampLv(s.level)} of 5`);
+    b.addEventListener('mouseenter', () => highlight(i));
+    b.addEventListener('focus', () => highlight(i));
+    b.addEventListener('mouseleave', () => highlight(-1));
+    b.addEventListener('blur', () => highlight(-1));
+    radar.appendChild(b);
+
+    const lv = clampLv(s.level);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<th scope="row">${esc(s.name)}</th>
+      <td><span class="pips" aria-hidden="true">${Array.from({ length: 5 }, (_, j) => `<i class="${j < lv ? 'f' : ''}"></i>`).join('')}</span></td>
+      <td class="num">${lv} / 5</td>`;
+    tr.addEventListener('mouseenter', () => highlight(i));
+    tr.addEventListener('mouseleave', () => highlight(-1));
+    rows.appendChild(tr);
+  });
+  function ANGLE_LABEL(i) {
+    return [CX + LABEL_R * Math.cos(ang(i)), CY + LABEL_R * Math.sin(ang(i))];   // percent of the 100-px canvas
+  }
+  let grown = false;
+  function highlight(i) {
+    if (grown) drawRadar(1, i);
+    $$('.axis', radar).forEach((a, j) => a.classList.toggle('on', j === i));
+    $$('tr', rows).forEach((r, j) => r.classList.toggle('on', j === i));
+    read.textContent = i < 0 ? 'Hover a stat to read it.' : `${STATS[i].name} · level ${clampLv(STATS[i].level)} / 5`;
+  }
+  function grow() {
+    if (grown) return;
+    grown = true;
+    if (reduced) { drawRadar(1); return; }
+    let f = 0;
+    const F = 10;
+    const t = setInterval(() => { f++; drawRadar(f / F); if (f >= F) clearInterval(t); }, 45);
+  }
+  drawRadar(0);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { grow(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe($('#skills'));
+  } else {
+    grow();
+  }
+
+  /* =====================================================================
+     BOOT, INTRO TYPEWRITER, STARS
+     ===================================================================== */
+  const atbFill = $('#atb-fill'), bootPress = $('#boot-press'), bootText = $('#boot-text');
+  const boot = $('#boot'), site = $('#site');
+  let progress = 0, entered = false;
+
+  function seen() { try { return sessionStorage.getItem('booted') === '1'; } catch (e) { return false; } }
+  function markSeen() { try { sessionStorage.setItem('booted', '1'); } catch (e) {} }
+
+  function onEnter() { typeIntro(); }
+
+  function enterSite() {
+    if (entered || progress < 100) return;
+    entered = true;
+    markSeen();
+    boot.classList.add('wipe');
+    setTimeout(() => { boot.style.display = 'none'; site.classList.add('in'); onEnter(); }, reduced ? 0 : 900);
+    document.removeEventListener('click', enterSite);
+    document.removeEventListener('keydown', enterSite);
+  }
+
+  if (params.has('noboot') || seen()) {
+    progress = 100; entered = true;
+    boot.style.display = 'none';
+    site.classList.add('in');
+    onEnter();
+  } else {
+    const bootInterval = setInterval(() => {
+      progress += Math.random() * 9 + 4;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(bootInterval);
+        bootText.textContent = 'PROFILE.DAT LOADED';
+        bootPress.classList.add('show');
+        setTimeout(enterSite, 2200);              // continue on its own if nobody presses
+      }
+      atbFill.style.width = progress + '%';
+    }, 90);
+    document.addEventListener('click', enterSite);
+    document.addEventListener('keydown', enterSite);
+  }
+
+  function typeIntro() {
+    const box = $('#intro-box'), el = $('#intro-text');
+    if (!box || !el) return;
+    const full = el.textContent;
+    if (reduced) { box.classList.add('done'); return; }
+    el.style.minHeight = el.offsetHeight + 'px';
+    el.textContent = '';
+    let i = 0, t;
+    const done = () => { clearInterval(t); el.textContent = full; box.classList.add('done'); };
+    t = setInterval(() => { i += 2; el.textContent = full.slice(0, i); if (i >= full.length) done(); }, 18);
+    box.addEventListener('click', done, { once: true });
+  }
+
+  (function stars() {
+    const layer = $('#stars');
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement('i');
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.top = (Math.random() * 100).toFixed(2) + '%';
+      s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+      if (Math.random() < 0.2) s.className = 'big';
+      layer.appendChild(s);
+    }
+  })();
+
+  /* =====================================================================
+     NAV, LOGO, KONAMI
+     ===================================================================== */
+  const navItems = $$('.nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(item.dataset.target);
+      if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navItems.forEach(n => n.classList.remove('active'));
+      const match = $(`.nav-item[data-target="${entry.target.id}"]`);
+      if (match) match.classList.add('active');
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  $$('main section').forEach(s => navObserver.observe(s));
+
+  const logo = $('#logo');
+  logo.addEventListener('click', () => {
+    logo.classList.remove('hop'); void logo.offsetWidth; logo.classList.add('hop');
+  });
+
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let pos = 0;
+  const egg = $('#egg'), flash = $('#flash');
+  document.addEventListener('keydown', e => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (key === code[pos]) {
+      pos++;
+      if (pos === code.length) {
+        pos = 0;
+        flash.classList.add('go');
+        setTimeout(() => flash.classList.remove('go'), 300);
+        egg.classList.add('show');
+      }
+    } else {
+      pos = (key === code[0]) ? 1 : 0;
+    }
+  });
+  $('#egg-close').addEventListener('click', () => egg.classList.remove('show'));
+})();
+</script>
+
+</body>
+</html>
