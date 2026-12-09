@@ -170,7 +170,18 @@
   h2{ font-family:var(--f-title); font-weight:600; font-size:28px; letter-spacing:.5px; text-shadow:2px 2px 0 rgba(0,0,12,.5); margin-bottom:22px; }
 
   /* ---- intro dialogue window ---- */
-  .dlg{ border-color:var(--frame); padding:28px 24px 30px; margin:0 0 30px; max-width:64ch; cursor:pointer; }
+  .dlg{
+    border-color:var(--frame); padding:28px 24px 30px; margin:0 0 30px; max-width:780px; cursor:pointer;
+    display:grid; grid-template-columns:92px minmax(0,1fr); column-gap:22px; align-items:start;
+  }
+  /* character portrait: shows me.jpg from the same folder, or the crystal if there is none */
+  .portrait{
+    position:relative; width:92px; aspect-ratio:1; overflow:hidden; border-radius:6px;
+    display:grid; place-items:center; border:2px solid var(--frame);
+    background:radial-gradient(circle at 50% 38%, #2f4796, #0b1236 78%);
+    box-shadow:inset 0 0 0 1px var(--frame-in), 0 4px 10px rgba(0,0,0,.4);
+  }
+  .portrait img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .dlg-name{
     position:absolute; top:-16px; left:20px; z-index:3;
     font-family:var(--f-ui); font-size:12.5px; letter-spacing:2px; color:var(--text);
@@ -373,6 +384,73 @@
   .flash.go{ animation:flashfire 300ms ease-out; }
   @keyframes flashfire{ 0%{ opacity:.85; } 100%{ opacity:0; } }
 
+  /* ================= LIFE: WORLD MAP + SIDE QUESTS ================= */
+  .map-win{ margin-bottom:16px; }
+  .map{ position:relative; width:100%; aspect-ratio:162 / 66; margin:8px 0 6px; }
+  .map svg{ width:100%; height:100%; overflow:visible; }
+  .map .land{ fill:none; stroke:rgba(160,176,220,.34); stroke-width:.95; stroke-linecap:round; }
+  .map .route{ fill:none; stroke:var(--gold); stroke-width:.4; stroke-dasharray:1.4 1.2; stroke-linecap:round; opacity:.85; animation:march 2.4s linear infinite; }
+  @keyframes march{ to{ stroke-dashoffset:-5.2; } }
+  .map .halo{ fill:rgba(127,231,224,.18); transition:fill .15s; }
+  .map .gem{ fill:var(--cyan); stroke:#0b1236; stroke-width:.3; transition:fill .15s; }
+  .map .pin{ cursor:default; }
+  .map .pin.home .halo{ transform-box:fill-box; transform-origin:center; animation:ping 1.8s ease-out infinite; }
+  @keyframes ping{ 0%{ transform:scale(.6); opacity:1; } 100%{ transform:scale(2); opacity:0; } }
+  .map .pin.on .gem{ fill:var(--gold-hi); }
+  .map .pin.on .halo{ fill:rgba(246,226,176,.3); }
+  .place-tag{ position:absolute; font-family:var(--f-ui); font-size:12px; letter-spacing:1.5px; color:var(--text-mid); white-space:nowrap; pointer-events:none; text-shadow:var(--tshadow); transition:color .15s; }
+  .place-tag.below{ transform:translate(-50%, 9px); }
+  .place-tag.above{ transform:translate(-50%, calc(-100% - 9px)); }
+  .place-tag.on{ color:var(--gold-hi); }
+  .places{ list-style:none; border-top:1px solid var(--line); margin-top:6px; }
+  .places li{ display:grid; grid-template-columns:auto 96px minmax(0,1fr); align-items:center; gap:10px; padding:8px 4px; font-size:14px; color:var(--text-mid); border-radius:4px; transition:background .15s; }
+  .places li + li{ border-top:1px dashed var(--line); }
+  .places li b{ font-family:var(--f-ui); font-weight:400; font-size:13px; letter-spacing:1.5px; color:var(--text); }
+  .places li.on{ background:linear-gradient(90deg, rgba(230,194,122,.13), transparent); }
+  .places li.on b{ color:var(--gold-hi); }
+  .story-win{ margin-bottom:16px; }
+  .story{ list-style:none; }
+  .story > li{ display:grid; grid-template-columns:104px minmax(0,1fr); gap:14px; padding:10px 0; }
+  .story > li + li{ border-top:1px dashed var(--line); }
+  .story .y{ font-family:var(--f-ui); font-size:13px; color:var(--gold); white-space:nowrap; padding-top:2px; }
+  .story b{ display:block; font-size:15px; font-weight:600; color:var(--text); }
+  .story .sub{ display:block; font-size:13.5px; color:var(--text-mid); margin-top:2px; }
+  .story ul{ list-style:none; margin-top:6px; }
+  .story ul li{ display:flex; gap:8px; align-items:baseline; font-size:14px; color:var(--text-mid); padding:2px 0; line-height:1.5; }
+  .story ul li > span:first-child{ flex:none; transform:translateY(1px); }
+  .story .cert-btn{ font-size:12px; margin-left:6px; }
+  .side-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+  .side-grid .card{ margin-bottom:0; }
+  .items-win{ margin-top:16px; }
+  .items{ display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:12px; }
+  .item{
+    all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:6px; padding:8px; border-radius:6px;
+    background:rgba(5,9,30,.45); border:1px solid rgba(160,176,220,.3); transition:border-color .15s, background .15s, transform .15s;
+  }
+  .item:hover, .item:focus-visible{ border-color:var(--gold); background:rgba(230,194,122,.08); transform:translateY(-2px); }
+  .item:focus-visible{ outline:1px dashed var(--cyan); outline-offset:3px; }
+  .item .thumb{ display:block; aspect-ratio:1; border-radius:4px; overflow:hidden; background:#ece9df; }
+  .item .thumb img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; filter:brightness(.9); transition:filter .15s; }
+  .item:hover .thumb img, .item:focus-visible .thumb img{ filter:none; }
+  .item-name{ font-family:var(--f-ui); font-size:12px; letter-spacing:1px; color:var(--text); line-height:1.3; }
+  .item-year{ font-family:var(--f-ui); font-size:11.5px; color:var(--text-dim); margin-top:-4px; }
+  .cert-btn{ all:unset; cursor:pointer; font-family:var(--f-ui); font-size:13px; color:var(--cyan); white-space:nowrap; }
+  .cert-btn:hover{ text-decoration:underline; }
+  .cert-btn:focus-visible{ outline:1px dashed var(--cyan); outline-offset:3px; }
+  .viewer{
+    margin:auto; padding:16px 16px 12px; width:min(92vw, 820px); max-height:94vh; overflow:auto; color:var(--text);
+    border:2px solid var(--frame); border-radius:8px; background:linear-gradient(180deg, var(--win-top), var(--win-bot));
+    box-shadow:inset 0 0 0 1px var(--frame-in), 0 20px 60px rgba(0,0,0,.6);
+  }
+  .viewer::backdrop{ background:rgba(3,5,15,.82); }
+  .viewer img{ display:block; max-width:100%; max-height:calc(94vh - 130px); margin:0 auto; border-radius:4px; background:#fff; }
+  .viewer-cap{ margin:12px 6px 0; font-size:14.5px; line-height:1.5; text-align:center; }
+  .viewer-nav{ display:flex; justify-content:center; align-items:center; gap:10px; margin-top:12px; font-family:var(--f-ui); font-size:13px; color:var(--text-dim); }
+  .viewer-nav button{ font-family:var(--f-ui); font-size:13px; letter-spacing:1.5px; color:var(--text); background:rgba(10,16,48,.6); border:1px solid var(--frame); border-radius:6px; padding:6px 14px; cursor:pointer; }
+  .viewer-nav button:hover{ border-color:var(--gold); color:var(--gold-hi); }
+  #viewer-close{ margin-left:8px; }
+  .card .ico{ display:inline-flex; }
+
   /* ---------- right status column (wide screens) ---------- */
   .status-col{ display:none; }
   @media (min-width: 1200px){
@@ -421,6 +499,14 @@
     .lang .lv{ grid-column:2; }
     .opt{ font-size:14px; }
     footer{ padding:24px 22px 50px; }
+    .places li{ grid-template-columns:auto minmax(0,1fr); }
+    .story > li{ grid-template-columns:1fr; gap:4px; }
+    .side-grid{ grid-template-columns:1fr; }
+    .places li > span:last-child{ grid-column:2; font-size:13.5px; }
+  }
+  @media (max-width: 560px){
+    .dlg{ grid-template-columns:1fr; row-gap:14px; }
+    .portrait{ width:64px; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -472,6 +558,7 @@
             <a class="nav-item" href="#education" data-target="education"><span class="cursor" data-sprite="arrow:14"></span>EDUCATION</a>
             <a class="nav-item" href="#research" data-target="research"><span class="cursor" data-sprite="arrow:14"></span>RESEARCH</a>
             <a class="nav-item" href="#experience" data-target="experience"><span class="cursor" data-sprite="arrow:14"></span>EXPERIENCE</a>
+            <a class="nav-item" href="#life" data-target="life"><span class="cursor" data-sprite="arrow:14"></span>LIFE</a>
             <a class="nav-item" href="#skills" data-target="skills"><span class="cursor" data-sprite="arrow:14"></span>SKILLS</a>
             <a class="nav-item" href="#contact" data-target="contact"><span class="cursor" data-sprite="arrow:14"></span>CONTACT</a>
           </nav>
@@ -498,6 +585,8 @@
 
           <div class="dlg px studs" id="intro-box" title="Click to skip">
             <div class="dlg-name">TANATHORN</div>
+            <!-- To show your photo, save a square picture as me.jpg in the same folder as this page. -->
+            <div class="portrait"><span data-sprite="crystal:30" aria-hidden="true"></span><img src="me.jpg" alt="Tanathorn Supithak" onerror="this.remove()"></div>
             <!-- Your own intro. Each new line here shows as a new line in the box. -->
             <p id="intro-text">Born and raised in Thailand, now living in Japan.
 Trained as a control engineer.
@@ -573,6 +662,32 @@ Also, a guitarist in a band.</p>
           <div id="exp-list"></div>
         </section>
 
+        <!-- ===== LIFE: the personal side (edit PLACES and SIDE_QUESTS in the script) ===== -->
+        <section id="life">
+          <div class="eyebrow" data-label="LIFE">005 // LIFE</div>
+          <h2>Side Quests</h2>
+
+          <div class="win map-win px studs">
+            <div class="win-title">WORLD MAP</div>
+            <div class="map" id="map">
+              <svg id="map-svg" viewBox="0 0 162 66" aria-hidden="true" focusable="false"></svg>
+            </div>
+            <ul class="places" id="places" aria-label="Places on the map"></ul>
+          </div>
+
+          <div class="win story-win px studs">
+            <div class="win-title">BACKSTORY</div>
+            <ol class="story" id="backstory"></ol>
+          </div>
+
+          <div class="side-grid" id="side-quests"></div>
+
+          <div class="win items-win px studs">
+            <div class="win-title">KEY ITEMS · CERTIFICATES</div>
+            <div class="items" id="items"></div>
+          </div>
+        </section>
+
         <!-- ===== SKILLS ===== -->
         <section id="skills">
           <div class="eyebrow" data-label="SKILLS">005 // SKILLS</div>
@@ -636,6 +751,18 @@ Also, a guitarist in a band.</p>
 
     <footer>© 2026 Tanathorn Supithak. Psst, try the Konami code.</footer>
   </div>
+
+  <!-- ============ CERTIFICATE VIEWER ============ -->
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-cap">
+    <img id="viewer-img" alt="">
+    <p id="viewer-cap" class="viewer-cap"></p>
+    <div class="viewer-nav">
+      <button type="button" id="viewer-prev" aria-label="Previous certificate">◀</button>
+      <span id="viewer-count"></span>
+      <button type="button" id="viewer-next" aria-label="Next certificate">▶</button>
+      <button type="button" id="viewer-close">CLOSE</button>
+    </div>
+  </dialog>
 
   <!-- ============ EASTER EGG ============ -->
   <div id="egg">
@@ -731,13 +858,13 @@ Also, a guitarist in a band.</p>
       org: 'Castrico Co., Ltd., Tokyo',
       desc: "Lead the company's R&D project on an AI-based image processing system on FPGA, as both project manager and engineer. Proposed the project and am responsible for its architecture, implementation, and planning. Develop the FPGA hardware, SoC firmware, and AI models. Mentored junior engineers and interns, and worked on PC software (front end and back end).",
       tags: ['FPGA', 'SoC firmware', 'AI models'] },
-    { kind: 'work', date: '2020-06', years: '2020', title: 'Engineering Intern',
+    { kind: 'work', date: '2020-06', years: '2020', title: 'Engineering Intern', cert: 'internship-2020',
       org: 'Yip In Tsoi & Co., Ltd., Bangkok',
       desc: 'Worked on IoT-based PM2.5 detection devices and systems, including circuit simulation, hardware and firmware development for embedded systems.' },
-    { kind: 'camp', date: '2019-12', years: '2019 – 2020', title: '3rd Digital Design with FPGA Camp',
+    { kind: 'camp', date: '2019-12', years: '2019 – 2020', title: '3rd Digital Design with FPGA Camp', cert: 'fpga-camp-2020',
       org: 'Faculty of Engineering, Chulalongkorn University', badge: 'HONORABLE MENTION',
       desc: 'Designed a memory access unit, a serial transmission module, and an HDMI output module in Verilog, and implemented them on an FPGA board.' },
-    { kind: 'camp', date: '2019-05', years: '2019', title: '12th Thailand Robot Design Camp (RDC 2019)',
+    { kind: 'camp', date: '2019-05', years: '2019', title: '12th Thailand Robot Design Camp (RDC 2019)', cert: 'rdc-2019',
       org: 'MTEC, NSTDA, Bangkok',
       desc: 'Designed and implemented a line-following robot using PID control, and developed a mechanical pick-and-place system for round object manipulation.' },
     { kind: 'teaching', date: '2017-03', years: '2017 – 2021', title: 'Part-time Tutor',
@@ -752,6 +879,50 @@ Also, a guitarist in a band.</p>
     { kind: 'edu', date: '2021-10', years: '2021 – 2022', title: 'Research Student', org: 'The University of Tokyo' },
     { kind: 'edu', date: '2017-08', years: '2017 – 2021', title: 'Bachelor of Engineering in Electrical Engineering',
       org: 'Chulalongkorn University · First-Class Honors' },
+  ];
+
+  // World map: places that shaped the story. lon/lat are real coordinates; tag puts the name above or below the pin.
+  const PLACES = [
+    { id: 'th', name: 'THAILAND', lon: 100.5, lat: 13.75, tag: 'below',
+      note: 'Born and raised · B.Eng., Chulalongkorn University, 2017–2021' },
+    { id: 'jp', name: 'JAPAN', lon: 139.7, lat: 35.7, tag: 'above', now: true,
+      note: 'Since 2021 · M.S., The University of Tokyo · now working in Tokyo' },
+    { id: 'uk', name: 'UK', lon: 0.12, lat: 52.2, tag: 'below',
+      note: 'Presented at MTNS 2024, University of Cambridge' },
+  ];
+  const ROUTES = [['th', 'jp'], ['jp', 'uk']];
+
+  // Backstory: school years before university (left off the CV on purpose). Oldest first.
+  const BACKSTORY = [
+    { years: '2007 – 2014', title: 'Kasetsart University Laboratory School', sub: 'Elementary and junior high school',
+      notes: [{ text: 'Bronze medal, 9th Mathematical Thinking and Problem-Solving Championship, Phranakhon Rajabhat University (2008)', cert: 'math-2008' },
+              { text: 'Honorable mention, 11th Mathematical Thinking and Problem-Solving Championship (2010)', cert: 'math-2010' }] },
+    { years: '2014 – 2017', title: 'Triam Udom Suksa School', sub: 'Senior high school', notes: [] },
+  ];
+
+  // Side quests: life outside research. Add your own, one line each, in your own words.
+  const SIDE_QUESTS = [
+    { label: 'MUSIC', icon: 'note', title: '52Hz Band', text: 'Guitarist',
+      link: { href: 'https://www.instagram.com/_52hzband/', text: '@_52hzband' } },
+    { label: 'MUSIC', icon: 'note', title: 'Piano', text: 'Trinity College London, Grade 5 (2015)', cert: 'piano-2015' },
+    { label: 'VOLUNTEER', icon: 'heart', color: '#8fe0a0', title: 'Volunteer camp at Wat Kaew Suwan School', cert: 'volunteer-2019',
+      text: 'Phra Nakhon Si Ayutthaya, Thailand (Dec 2019)' },
+    { label: 'STUDENT LIFE', icon: 'star', color: '#9ad0f5', title: 'CU Club Mania 2019',
+      text: 'Planned the transportation timetable for the preparation day.' },
+  ];
+
+  // Key items: certificate scans in the certs/ folder (file.jpg plus file-thumb.jpg).
+  const KEY_ITEMS = [
+    { file: 'math-2008', name: 'MATH CONTEST', year: '2008',
+      title: 'Bronze medal, 9th Mathematical Thinking and Problem-Solving Championship, Phranakhon Rajabhat University' },
+    { file: 'math-2010', name: 'MATH CONTEST', year: '2010',
+      title: 'Honorable mention, 11th Mathematical Thinking and Problem-Solving Championship, Phranakhon Rajabhat University' },
+    { file: 'piano-2015', name: 'PIANO GRADE 5', year: '2015', title: 'Trinity College London, Grade 5 Piano' },
+    { file: 'rdc-2019', name: 'RDC 2019', year: '2019', title: '12th Thailand Robot Design Camp (RDC 2019), MTEC, NSTDA' },
+    { file: 'volunteer-2019', name: 'VOLUNTEER CAMP', year: '2019',
+      title: '2nd Joint Volunteer Camp at Wat Kaew Suwan School, Phra Nakhon Si Ayutthaya' },
+    { file: 'fpga-camp-2020', name: 'FPGA CAMP', year: '2020', title: '3rd Digital Design with FPGA Camp, Chulalongkorn University' },
+    { file: 'internship-2020', name: 'INTERNSHIP', year: '2020', title: 'Internship, Yip In Tsoi & Co., Ltd., Bangkok' },
   ];
 
   const HELP = {
@@ -775,6 +946,9 @@ Also, a guitarist in a band.</p>
     gem:   w => svg('0 0 12 12', w, w, '<polygon points="6,0 12,6 6,12 0,6" fill="url(#g-gold)"/><polygon points="6,1.8 9.6,6 6,6" fill="rgba(255,255,255,.55)"/>'),
     arrow: w => svg('0 0 16 16', w, w, '<path d="M1.5 1.5 L15 8 L1.5 14.5 L5.2 8 Z" fill="url(#g-ptr)" stroke="#1b2552" stroke-width="1.1" stroke-linejoin="round"/>'),
     down:  w => svg('0 0 12 8', w, Math.round(w * 2 / 3), '<path d="M0.5 0.5 H11.5 L6 7.5 Z" fill="url(#g-gold)" stroke="#5a4520" stroke-width=".6" stroke-linejoin="round"/>'),
+    note:  w => svg('0 0 16 16', w, w, '<path d="M5.6 3.2 L13.6 1.4 V11.2 A2.3 1.8 0 1 1 12 9.5 V4.6 L7.2 5.7 V12.6 A2.3 1.8 0 1 1 5.6 10.9 Z" fill="url(#g-gold)" stroke="#5a4520" stroke-width=".5" stroke-linejoin="round"/>'),
+    heart: w => svg('0 0 16 16', w, w, '<path d="M8 14.2 L2.3 8.4 A3.4 3.4 0 0 1 8 3.9 A3.4 3.4 0 0 1 13.7 8.4 Z" fill="url(#g-gold)" stroke="#5a4520" stroke-width=".5" stroke-linejoin="round"/>'),
+    star:  w => svg('0 0 16 16', w, w, '<polygon points="8,1 10.1,5.6 15,6.1 11.3,9.4 12.4,14.3 8,11.8 3.6,14.3 4.7,9.4 1,6.1 5.9,5.6" fill="url(#g-gold)" stroke="#5a4520" stroke-width=".5" stroke-linejoin="round"/>'),
     orb:   w => svg('0 0 16 16', w, w, '<circle cx="8" cy="8" r="7" fill="url(#g-orb)" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><ellipse cx="5.6" cy="5" rx="2.2" ry="1.4" fill="rgba(255,255,255,.75)"/>'),
   };
   function hydrateSprites(root = document) {
@@ -816,7 +990,8 @@ Also, a guitarist in a band.</p>
     } else {
       sum = r.org ? `<div class="org">${esc(r.org)}</div>` : '';
       det = (r.desc ? `<p>${esc(r.desc)}</p>` : '')
-          + (r.tags ? `<div class="stack">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '');
+          + (r.tags ? `<div class="stack">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '')
+          + (r.cert ? `<div class="links"><button type="button" class="cert-btn" data-cert="${esc(r.cert)}">CERTIFICATE ▸</button></div>` : '');
     }
     const cls = r.kind === 'research' ? ' project' : '';
     const delay = `style="animation-delay:${Math.min(i, 16) * 45}ms"`;
@@ -841,7 +1016,7 @@ Also, a guitarist in a band.</p>
   }
   document.addEventListener('click', e => {
     const c = e.target.closest && e.target.closest('main .card.fold');
-    if (!c || e.target.closest('a')) return;
+    if (!c || e.target.closest('a, .cert-btn')) return;
     const sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed && c.contains(sel.anchorNode) && !e.target.closest('.fold-btn')) return;  // let people select text
     toggleCard(c);
@@ -999,6 +1174,93 @@ Also, a guitarist in a band.</p>
   });
 
   setView(view, false);
+
+  /* =====================================================================
+     LIFE: WORLD MAP + SIDE QUESTS
+     ===================================================================== */
+  // Land dots from Natural Earth 110m (public domain), 2° grid, lon -12..150, lat -4..62.
+  const MAP = { w: 162, h: 66, lon0: -12, lat1: 62,
+    d: 'M19 1h0M21 1h0M23 1h0M25 1h0M27 1h0M29 1h0M35 1h0M37 1h0M39 1h0M41 1h0M43 1h0M45 1h0M47 1h0M49 1h0M51 1h0M53 1h0M55 1h0M57 1h0M59 1h0M61 1h0M63 1h0M65 1h0M67 1h0M69 1h0M71 1h0M73 1h0M75 1h0M77 1h0M79 1h0M81 1h0M83 1h0M85 1h0M87 1h0M89 1h0M91 1h0M93 1h0M95 1h0M97 1h0M99 1h0M101 1h0M103 1h0M105 1h0M107 1h0M109 1h0M111 1h0M113 1h0M115 1h0M117 1h0M119 1h0M121 1h0M123 1h0M125 1h0M127 1h0M129 1h0M131 1h0M133 1h0M135 1h0M137 1h0M139 1h0M141 1h0M143 1h0M145 1h0M147 1h0M149 1h0M151 1h0M153 1h0M155 1h0M157 1h0M159 1h0M161 1h0M18 3h0M20 3h0M24 3h0M26 3h0M28 3h0M36 3h0M38 3h0M40 3h0M42 3h0M44 3h0M46 3h0M48 3h0M50 3h0M52 3h0M54 3h0M56 3h0M58 3h0M60 3h0M62 3h0M64 3h0M66 3h0M68 3h0M70 3h0M72 3h0M74 3h0M76 3h0M78 3h0M80 3h0M82 3h0M84 3h0M86 3h0M88 3h0M90 3h0M92 3h0M94 3h0M96 3h0M98 3h0M100 3h0M102 3h0M104 3h0M106 3h0M108 3h0M110 3h0M112 3h0M114 3h0M116 3h0M118 3h0M120 3h0M122 3h0M124 3h0M126 3h0M128 3h0M130 3h0M132 3h0M134 3h0M136 3h0M138 3h0M140 3h0M142 3h0M144 3h0M146 3h0M148 3h0M150 3h0M152 3h0M154 3h0M7 5h0M9 5h0M21 5h0M25 5h0M27 5h0M35 5h0M37 5h0M39 5h0M41 5h0M43 5h0M45 5h0M47 5h0M49 5h0M51 5h0M53 5h0M55 5h0M57 5h0M59 5h0M61 5h0M63 5h0M65 5h0M67 5h0M69 5h0M71 5h0M73 5h0M75 5h0M77 5h0M79 5h0M81 5h0M83 5h0M85 5h0M87 5h0M89 5h0M91 5h0M93 5h0M95 5h0M97 5h0M99 5h0M101 5h0M103 5h0M105 5h0M107 5h0M109 5h0M111 5h0M113 5h0M115 5h0M117 5h0M119 5h0M121 5h0M123 5h0M125 5h0M127 5h0M129 5h0M131 5h0M133 5h0M135 5h0M137 5h0M139 5h0M141 5h0M143 5h0M145 5h0M147 5h0M149 5h0M8 7h0M10 7h0M24 7h0M34 7h0M36 7h0M38 7h0M40 7h0M42 7h0M44 7h0M46 7h0M48 7h0M50 7h0M52 7h0M54 7h0M56 7h0M58 7h0M60 7h0M62 7h0M64 7h0M66 7h0M68 7h0M70 7h0M72 7h0M74 7h0M76 7h0M78 7h0M80 7h0M82 7h0M84 7h0M86 7h0M88 7h0M90 7h0M92 7h0M94 7h0M96 7h0M98 7h0M100 7h0M102 7h0M104 7h0M106 7h0M108 7h0M110 7h0M112 7h0M114 7h0M116 7h0M118 7h0M120 7h0M122 7h0M124 7h0M126 7h0M128 7h0M130 7h0M132 7h0M134 7h0M136 7h0M138 7h0M140 7h0M142 7h0M144 7h0M146 7h0M3 9h0M5 9h0M9 9h0M11 9h0M17 9h0M19 9h0M21 9h0M23 9h0M25 9h0M27 9h0M29 9h0M31 9h0M33 9h0M35 9h0M37 9h0M39 9h0M41 9h0M43 9h0M45 9h0M47 9h0M49 9h0M51 9h0M53 9h0M55 9h0M57 9h0M59 9h0M61 9h0M63 9h0M65 9h0M67 9h0M69 9h0M71 9h0M73 9h0M75 9h0M77 9h0M79 9h0M81 9h0M83 9h0M85 9h0M87 9h0M89 9h0M91 9h0M93 9h0M95 9h0M97 9h0M99 9h0M101 9h0M103 9h0M105 9h0M107 9h0M109 9h0M111 9h0M113 9h0M115 9h0M117 9h0M119 9h0M121 9h0M123 9h0M125 9h0M127 9h0M129 9h0M131 9h0M133 9h0M135 9h0M137 9h0M139 9h0M141 9h0M143 9h0M145 9h0M147 9h0M149 9h0M151 9h0M153 9h0M155 9h0M8 11h0M10 11h0M12 11h0M14 11h0M16 11h0M18 11h0M20 11h0M22 11h0M24 11h0M26 11h0M28 11h0M30 11h0M32 11h0M34 11h0M36 11h0M38 11h0M40 11h0M42 11h0M44 11h0M46 11h0M48 11h0M50 11h0M52 11h0M54 11h0M56 11h0M58 11h0M60 11h0M62 11h0M64 11h0M66 11h0M68 11h0M70 11h0M72 11h0M74 11h0M76 11h0M78 11h0M80 11h0M82 11h0M84 11h0M86 11h0M88 11h0M90 11h0M92 11h0M94 11h0M96 11h0M98 11h0M100 11h0M102 11h0M104 11h0M106 11h0M108 11h0M110 11h0M112 11h0M114 11h0M116 11h0M118 11h0M120 11h0M122 11h0M124 11h0M126 11h0M128 11h0M130 11h0M132 11h0M134 11h0M136 11h0M138 11h0M140 11h0M142 11h0M144 11h0M146 11h0M148 11h0M150 11h0M152 11h0M11 13h0M13 13h0M15 13h0M17 13h0M19 13h0M21 13h0M23 13h0M25 13h0M27 13h0M29 13h0M31 13h0M33 13h0M35 13h0M37 13h0M39 13h0M41 13h0M43 13h0M45 13h0M47 13h0M49 13h0M51 13h0M53 13h0M55 13h0M57 13h0M59 13h0M61 13h0M63 13h0M65 13h0M67 13h0M69 13h0M71 13h0M73 13h0M75 13h0M77 13h0M79 13h0M81 13h0M83 13h0M85 13h0M87 13h0M89 13h0M91 13h0M93 13h0M95 13h0M97 13h0M99 13h0M101 13h0M103 13h0M105 13h0M107 13h0M109 13h0M111 13h0M113 13h0M115 13h0M117 13h0M119 13h0M121 13h0M123 13h0M125 13h0M127 13h0M129 13h0M131 13h0M133 13h0M135 13h0M137 13h0M139 13h0M141 13h0M143 13h0M145 13h0M147 13h0M149 13h0M151 13h0M155 13h0M10 15h0M12 15h0M14 15h0M16 15h0M18 15h0M20 15h0M22 15h0M24 15h0M26 15h0M28 15h0M30 15h0M32 15h0M34 15h0M36 15h0M38 15h0M40 15h0M42 15h0M44 15h0M46 15h0M48 15h0M52 15h0M54 15h0M56 15h0M58 15h0M60 15h0M62 15h0M64 15h0M66 15h0M68 15h0M70 15h0M72 15h0M74 15h0M76 15h0M78 15h0M80 15h0M82 15h0M84 15h0M86 15h0M88 15h0M90 15h0M92 15h0M94 15h0M96 15h0M98 15h0M100 15h0M102 15h0M104 15h0M106 15h0M108 15h0M110 15h0M112 15h0M114 15h0M116 15h0M118 15h0M120 15h0M122 15h0M124 15h0M126 15h0M128 15h0M130 15h0M132 15h0M134 15h0M136 15h0M138 15h0M140 15h0M142 15h0M144 15h0M146 15h0M148 15h0M150 15h0M154 15h0M11 17h0M13 17h0M15 17h0M17 17h0M19 17h0M21 17h0M23 17h0M27 17h0M29 17h0M31 17h0M33 17h0M35 17h0M37 17h0M39 17h0M41 17h0M47 17h0M51 17h0M53 17h0M55 17h0M57 17h0M59 17h0M65 17h0M67 17h0M69 17h0M71 17h0M73 17h0M75 17h0M77 17h0M79 17h0M81 17h0M83 17h0M85 17h0M87 17h0M89 17h0M91 17h0M93 17h0M95 17h0M97 17h0M99 17h0M101 17h0M103 17h0M105 17h0M107 17h0M109 17h0M111 17h0M113 17h0M115 17h0M117 17h0M119 17h0M121 17h0M123 17h0M125 17h0M127 17h0M129 17h0M131 17h0M133 17h0M135 17h0M137 17h0M139 17h0M141 17h0M143 17h0M145 17h0M147 17h0M4 19h0M6 19h0M8 19h0M10 19h0M12 19h0M14 19h0M24 19h0M30 19h0M32 19h0M34 19h0M36 19h0M38 19h0M54 19h0M56 19h0M58 19h0M64 19h0M66 19h0M68 19h0M70 19h0M72 19h0M74 19h0M76 19h0M78 19h0M80 19h0M82 19h0M84 19h0M86 19h0M88 19h0M90 19h0M92 19h0M94 19h0M96 19h0M98 19h0M100 19h0M102 19h0M104 19h0M106 19h0M108 19h0M110 19h0M112 19h0M114 19h0M116 19h0M118 19h0M120 19h0M122 19h0M124 19h0M126 19h0M128 19h0M130 19h0M132 19h0M134 19h0M136 19h0M138 19h0M140 19h0M142 19h0M154 19h0M156 19h0M5 21h0M7 21h0M9 21h0M11 21h0M21 21h0M27 21h0M29 21h0M33 21h0M35 21h0M37 21h0M39 21h0M43 21h0M45 21h0M47 21h0M49 21h0M51 21h0M53 21h0M55 21h0M57 21h0M59 21h0M61 21h0M67 21h0M69 21h0M71 21h0M73 21h0M75 21h0M77 21h0M79 21h0M81 21h0M83 21h0M85 21h0M87 21h0M89 21h0M91 21h0M93 21h0M95 21h0M97 21h0M99 21h0M101 21h0M103 21h0M105 21h0M107 21h0M109 21h0M111 21h0M113 21h0M115 21h0M117 21h0M119 21h0M121 21h0M123 21h0M125 21h0M127 21h0M129 21h0M131 21h0M133 21h0M135 21h0M137 21h0M139 21h0M141 21h0M153 21h0M4 23h0M6 23h0M8 23h0M10 23h0M34 23h0M40 23h0M42 23h0M44 23h0M46 23h0M48 23h0M50 23h0M52 23h0M54 23h0M56 23h0M58 23h0M60 23h0M66 23h0M68 23h0M70 23h0M72 23h0M74 23h0M76 23h0M78 23h0M80 23h0M82 23h0M84 23h0M86 23h0M88 23h0M90 23h0M92 23h0M94 23h0M96 23h0M98 23h0M100 23h0M102 23h0M104 23h0M106 23h0M108 23h0M110 23h0M112 23h0M114 23h0M116 23h0M118 23h0M120 23h0M122 23h0M124 23h0M126 23h0M128 23h0M138 23h0M152 23h0M7 25h0M9 25h0M19 25h0M21 25h0M23 25h0M27 25h0M41 25h0M43 25h0M45 25h0M47 25h0M49 25h0M51 25h0M53 25h0M55 25h0M57 25h0M59 25h0M61 25h0M67 25h0M69 25h0M71 25h0M73 25h0M75 25h0M77 25h0M79 25h0M81 25h0M83 25h0M85 25h0M87 25h0M89 25h0M91 25h0M93 25h0M95 25h0M97 25h0M99 25h0M101 25h0M103 25h0M105 25h0M107 25h0M109 25h0M111 25h0M113 25h0M115 25h0M117 25h0M119 25h0M121 25h0M123 25h0M125 25h0M127 25h0M129 25h0M131 25h0M133 25h0M139 25h0M141 25h0M149 25h0M151 25h0M6 27h0M8 27h0M10 27h0M12 27h0M14 27h0M16 27h0M18 27h0M20 27h0M22 27h0M38 27h0M48 27h0M50 27h0M52 27h0M54 27h0M56 27h0M58 27h0M60 27h0M62 27h0M64 27h0M66 27h0M68 27h0M70 27h0M72 27h0M74 27h0M76 27h0M78 27h0M80 27h0M82 27h0M84 27h0M86 27h0M88 27h0M90 27h0M92 27h0M94 27h0M96 27h0M98 27h0M100 27h0M102 27h0M104 27h0M106 27h0M108 27h0M110 27h0M112 27h0M114 27h0M116 27h0M118 27h0M120 27h0M122 27h0M124 27h0M126 27h0M128 27h0M130 27h0M140 27h0M146 27h0M148 27h0M150 27h0M5 29h0M7 29h0M9 29h0M11 29h0M13 29h0M15 29h0M17 29h0M19 29h0M21 29h0M23 29h0M49 29h0M51 29h0M53 29h0M55 29h0M57 29h0M59 29h0M61 29h0M63 29h0M65 29h0M67 29h0M69 29h0M71 29h0M73 29h0M75 29h0M77 29h0M79 29h0M81 29h0M83 29h0M85 29h0M87 29h0M89 29h0M91 29h0M93 29h0M95 29h0M97 29h0M99 29h0M101 29h0M103 29h0M105 29h0M107 29h0M109 29h0M111 29h0M113 29h0M115 29h0M117 29h0M119 29h0M121 29h0M123 29h0M125 29h0M127 29h0M129 29h0M131 29h0M143 29h0M145 29h0M4 31h0M6 31h0M8 31h0M10 31h0M12 31h0M14 31h0M16 31h0M18 31h0M20 31h0M22 31h0M24 31h0M26 31h0M28 31h0M34 31h0M36 31h0M38 31h0M40 31h0M42 31h0M46 31h0M48 31h0M50 31h0M52 31h0M54 31h0M56 31h0M58 31h0M60 31h0M62 31h0M64 31h0M66 31h0M68 31h0M70 31h0M72 31h0M74 31h0M76 31h0M78 31h0M80 31h0M82 31h0M84 31h0M86 31h0M88 31h0M90 31h0M92 31h0M94 31h0M96 31h0M98 31h0M100 31h0M102 31h0M104 31h0M106 31h0M108 31h0M110 31h0M112 31h0M114 31h0M116 31h0M118 31h0M120 31h0M122 31h0M124 31h0M126 31h0M128 31h0M130 31h0M132 31h0M3 33h0M5 33h0M7 33h0M9 33h0M11 33h0M13 33h0M15 33h0M17 33h0M19 33h0M21 33h0M23 33h0M25 33h0M27 33h0M29 33h0M31 33h0M33 33h0M35 33h0M37 33h0M39 33h0M41 33h0M43 33h0M45 33h0M47 33h0M49 33h0M51 33h0M53 33h0M55 33h0M57 33h0M59 33h0M63 33h0M65 33h0M67 33h0M69 33h0M71 33h0M73 33h0M75 33h0M77 33h0M79 33h0M81 33h0M83 33h0M85 33h0M87 33h0M89 33h0M91 33h0M93 33h0M95 33h0M97 33h0M99 33h0M101 33h0M103 33h0M105 33h0M107 33h0M109 33h0M111 33h0M113 33h0M115 33h0M117 33h0M119 33h0M121 33h0M123 33h0M125 33h0M127 33h0M129 33h0M131 33h0M133 33h0M2 35h0M4 35h0M6 35h0M8 35h0M10 35h0M12 35h0M14 35h0M16 35h0M18 35h0M20 35h0M22 35h0M24 35h0M26 35h0M28 35h0M30 35h0M32 35h0M34 35h0M36 35h0M38 35h0M40 35h0M42 35h0M44 35h0M48 35h0M50 35h0M52 35h0M54 35h0M56 35h0M58 35h0M60 35h0M66 35h0M70 35h0M72 35h0M74 35h0M76 35h0M78 35h0M80 35h0M82 35h0M84 35h0M86 35h0M88 35h0M90 35h0M92 35h0M94 35h0M96 35h0M98 35h0M100 35h0M102 35h0M104 35h0M106 35h0M108 35h0M110 35h0M112 35h0M114 35h0M116 35h0M118 35h0M120 35h0M122 35h0M124 35h0M126 35h0M128 35h0M130 35h0M132 35h0M1 37h0M3 37h0M5 37h0M7 37h0M9 37h0M11 37h0M13 37h0M15 37h0M17 37h0M19 37h0M21 37h0M23 37h0M25 37h0M27 37h0M29 37h0M31 37h0M33 37h0M35 37h0M37 37h0M39 37h0M41 37h0M43 37h0M45 37h0M51 37h0M53 37h0M55 37h0M57 37h0M59 37h0M61 37h0M63 37h0M67 37h0M79 37h0M81 37h0M83 37h0M85 37h0M87 37h0M89 37h0M91 37h0M93 37h0M95 37h0M97 37h0M99 37h0M101 37h0M103 37h0M105 37h0M107 37h0M109 37h0M111 37h0M113 37h0M115 37h0M117 37h0M119 37h0M121 37h0M123 37h0M125 37h0M127 37h0M129 37h0M131 37h0M2 39h0M4 39h0M6 39h0M8 39h0M10 39h0M12 39h0M14 39h0M16 39h0M18 39h0M20 39h0M22 39h0M24 39h0M26 39h0M28 39h0M30 39h0M32 39h0M34 39h0M36 39h0M38 39h0M40 39h0M42 39h0M44 39h0M46 39h0M52 39h0M54 39h0M56 39h0M58 39h0M60 39h0M62 39h0M64 39h0M66 39h0M68 39h0M70 39h0M82 39h0M84 39h0M86 39h0M88 39h0M90 39h0M92 39h0M94 39h0M96 39h0M98 39h0M100 39h0M102 39h0M104 39h0M106 39h0M108 39h0M110 39h0M112 39h0M114 39h0M116 39h0M118 39h0M120 39h0M122 39h0M124 39h0M126 39h0M128 39h0M1 41h0M3 41h0M5 41h0M7 41h0M9 41h0M11 41h0M13 41h0M15 41h0M17 41h0M19 41h0M21 41h0M23 41h0M25 41h0M27 41h0M29 41h0M31 41h0M33 41h0M35 41h0M37 41h0M39 41h0M41 41h0M43 41h0M45 41h0M47 41h0M49 41h0M53 41h0M55 41h0M57 41h0M59 41h0M61 41h0M63 41h0M65 41h0M67 41h0M69 41h0M83 41h0M85 41h0M87 41h0M89 41h0M91 41h0M93 41h0M95 41h0M97 41h0M99 41h0M105 41h0M107 41h0M109 41h0M111 41h0M113 41h0M115 41h0M117 41h0M119 41h0M2 43h0M4 43h0M6 43h0M8 43h0M10 43h0M12 43h0M14 43h0M16 43h0M18 43h0M20 43h0M22 43h0M24 43h0M26 43h0M28 43h0M30 43h0M32 43h0M34 43h0M36 43h0M38 43h0M40 43h0M42 43h0M44 43h0M46 43h0M48 43h0M54 43h0M56 43h0M58 43h0M60 43h0M62 43h0M64 43h0M66 43h0M68 43h0M86 43h0M88 43h0M90 43h0M92 43h0M94 43h0M96 43h0M106 43h0M108 43h0M110 43h0M112 43h0M114 43h0M116 43h0M122 43h0M1 45h0M3 45h0M5 45h0M7 45h0M9 45h0M11 45h0M13 45h0M15 45h0M17 45h0M19 45h0M21 45h0M23 45h0M25 45h0M27 45h0M29 45h0M31 45h0M33 45h0M35 45h0M37 45h0M39 45h0M41 45h0M43 45h0M45 45h0M47 45h0M49 45h0M55 45h0M57 45h0M59 45h0M61 45h0M63 45h0M65 45h0M87 45h0M89 45h0M91 45h0M93 45h0M107 45h0M109 45h0M111 45h0M113 45h0M115 45h0M117 45h0M119 45h0M133 45h0M2 47h0M4 47h0M6 47h0M8 47h0M10 47h0M12 47h0M14 47h0M16 47h0M18 47h0M20 47h0M22 47h0M24 47h0M26 47h0M28 47h0M30 47h0M32 47h0M34 47h0M36 47h0M38 47h0M40 47h0M42 47h0M44 47h0M46 47h0M48 47h0M50 47h0M52 47h0M56 47h0M58 47h0M60 47h0M62 47h0M88 47h0M90 47h0M92 47h0M110 47h0M112 47h0M114 47h0M116 47h0M118 47h0M120 47h0M1 49h0M3 49h0M5 49h0M7 49h0M9 49h0M11 49h0M13 49h0M15 49h0M17 49h0M19 49h0M21 49h0M23 49h0M25 49h0M27 49h0M29 49h0M31 49h0M33 49h0M35 49h0M37 49h0M39 49h0M41 49h0M43 49h0M45 49h0M47 49h0M49 49h0M51 49h0M53 49h0M57 49h0M87 49h0M89 49h0M91 49h0M111 49h0M113 49h0M115 49h0M117 49h0M119 49h0M121 49h0M133 49h0M2 51h0M4 51h0M6 51h0M8 51h0M10 51h0M12 51h0M14 51h0M16 51h0M18 51h0M20 51h0M22 51h0M24 51h0M26 51h0M28 51h0M30 51h0M32 51h0M34 51h0M36 51h0M38 51h0M40 51h0M42 51h0M44 51h0M46 51h0M48 51h0M50 51h0M52 51h0M54 51h0M60 51h0M62 51h0M88 51h0M90 51h0M116 51h0M118 51h0M120 51h0M134 51h0M136 51h0M1 53h0M3 53h0M5 53h0M7 53h0M9 53h0M11 53h0M13 53h0M15 53h0M17 53h0M19 53h0M21 53h0M23 53h0M25 53h0M27 53h0M29 53h0M31 53h0M33 53h0M35 53h0M37 53h0M39 53h0M41 53h0M43 53h0M45 53h0M47 53h0M49 53h0M51 53h0M53 53h0M55 53h0M57 53h0M59 53h0M61 53h0M89 53h0M93 53h0M111 53h0M117 53h0M2 55h0M4 55h0M6 55h0M8 55h0M10 55h0M12 55h0M14 55h0M16 55h0M18 55h0M20 55h0M22 55h0M24 55h0M26 55h0M28 55h0M30 55h0M32 55h0M34 55h0M36 55h0M38 55h0M40 55h0M42 55h0M44 55h0M46 55h0M48 55h0M50 55h0M52 55h0M54 55h0M56 55h0M58 55h0M60 55h0M92 55h0M112 55h0M138 55h0M3 57h0M5 57h0M9 57h0M19 57h0M21 57h0M23 57h0M25 57h0M27 57h0M29 57h0M31 57h0M33 57h0M35 57h0M37 57h0M39 57h0M41 57h0M43 57h0M45 57h0M47 57h0M49 57h0M51 57h0M53 57h0M55 57h0M57 57h0M59 57h0M109 57h0M113 57h0M115 57h0M127 57h0M129 57h0M22 59h0M24 59h0M26 59h0M28 59h0M30 59h0M32 59h0M34 59h0M36 59h0M38 59h0M40 59h0M42 59h0M44 59h0M46 59h0M48 59h0M50 59h0M52 59h0M54 59h0M56 59h0M58 59h0M110 59h0M114 59h0M126 59h0M128 59h0M23 61h0M25 61h0M27 61h0M29 61h0M31 61h0M33 61h0M35 61h0M37 61h0M39 61h0M41 61h0M43 61h0M45 61h0M47 61h0M49 61h0M51 61h0M53 61h0M55 61h0M111 61h0M113 61h0M123 61h0M125 61h0M127 61h0M129 61h0M133 61h0M22 63h0M24 63h0M26 63h0M28 63h0M30 63h0M32 63h0M34 63h0M36 63h0M38 63h0M40 63h0M42 63h0M44 63h0M46 63h0M48 63h0M50 63h0M52 63h0M54 63h0M114 63h0M122 63h0M124 63h0M126 63h0M128 63h0M132 63h0M134 63h0M144 63h0M146 63h0M23 65h0M25 65h0M27 65h0M29 65h0M31 65h0M33 65h0M35 65h0M37 65h0M39 65h0M41 65h0M43 65h0M45 65h0M47 65h0M49 65h0M51 65h0M115 65h0M117 65h0M123 65h0M125 65h0M127 65h0M131 65h0M133 65h0M141 65h0M145 65h0M149 65h0M151 65h0M153 65h0' };
+  const mx = lon => +(lon - MAP.lon0).toFixed(2);
+  const my = lat => +(MAP.lat1 - lat).toFixed(2);
+  let mapSvg = `<path class="land" d="${MAP.d}"/>`;
+  ROUTES.forEach(([a, b]) => {
+    const A = PLACES.find(p => p.id === a), B = PLACES.find(p => p.id === b);
+    const x1 = mx(A.lon), y1 = my(A.lat), x2 = mx(B.lon), y2 = my(B.lat);
+    const cy = Math.max(1, Math.min(y1, y2) - Math.abs(x2 - x1) * 0.12);
+    mapSvg += `<path class="route" d="M${x1} ${y1} Q${((x1 + x2) / 2).toFixed(2)} ${cy.toFixed(2)} ${x2} ${y2}"/>`;
+  });
+  PLACES.forEach(p => {
+    mapSvg += `<g class="pin${p.now ? ' home' : ''}" data-id="${p.id}" transform="translate(${mx(p.lon)} ${my(p.lat)})"><circle class="halo" r="2.6"/><rect class="gem" x="-1.15" y="-1.15" width="2.3" height="2.3" transform="rotate(45)"/></g>`;
+  });
+  $('#map-svg').innerHTML = mapSvg;
+  PLACES.forEach(p => {
+    const t = document.createElement('span');
+    t.className = `place-tag ${p.tag}`;
+    t.dataset.id = p.id;
+    t.textContent = p.name;
+    t.setAttribute('aria-hidden', 'true');
+    t.style.left = (mx(p.lon) / MAP.w * 100).toFixed(2) + '%';
+    t.style.top = (my(p.lat) / MAP.h * 100).toFixed(2) + '%';
+    $('#map').appendChild(t);
+  });
+  $('#places').innerHTML = PLACES.map(p => `<li data-id="${p.id}"><span data-sprite="gem:12" aria-hidden="true"></span><b>${esc(p.name)}</b><span>${esc(p.note)}</span></li>`).join('');
+  const lightPlace = id => $$('#life [data-id]').forEach(el => el.classList.toggle('on', el.dataset.id === id));
+  $$('#places li, #map .pin').forEach(el => {
+    el.addEventListener('mouseenter', () => lightPlace(el.dataset.id));
+    el.addEventListener('mouseleave', () => lightPlace(null));
+  });
+
+  $('#backstory').innerHTML = BACKSTORY.map(b => `<li>
+      <span class="y">${esc(b.years)}</span>
+      <div><b>${esc(b.title)}</b><span class="sub">${esc(b.sub)}</span>
+        ${b.notes.length ? `<ul>${b.notes.map(n => `<li><span data-sprite="gem:10" aria-hidden="true"></span><span>${esc(n.text)}${n.cert ? ` <button type="button" class="cert-btn" data-cert="${esc(n.cert)}">CERTIFICATE ▸</button>` : ''}</span></li>`).join('')}</ul>` : ''}</div>
+    </li>`).join('');
+
+  $('#side-quests').innerHTML = SIDE_QUESTS.map(q => `<article class="card px">
+      <div class="meta"><span class="chip" style="--k:${q.color || '#f5a8cf'}"><i></i>${esc(q.label)}</span>${q.icon ? `<span class="ico" data-sprite="${q.icon}:18" aria-hidden="true"></span>` : ''}</div>
+      <h3>${esc(q.title)}</h3>
+      ${q.text ? `<div class="org">${esc(q.text)}</div>` : ''}
+      ${q.link ? `<div class="links"><a href="${esc(q.link.href)}" target="_blank" rel="noopener">${esc(q.link.text)} ↗</a></div>` : ''}
+      ${q.cert ? `<div class="links"><button type="button" class="cert-btn" data-cert="${esc(q.cert)}">CERTIFICATE ▸</button></div>` : ''}
+    </article>`).join('');
+  hydrateSprites($('#life'));
+
+  /* ---------- key items: certificate gallery and viewer ---------- */
+  const viewer = $('#viewer'), vImg = $('#viewer-img'), vCap = $('#viewer-cap'), vCount = $('#viewer-count');
+  let vAt = 0;
+  $('#items').innerHTML = KEY_ITEMS.map((k, i) => `<button type="button" class="item" data-i="${i}" aria-label="${esc(k.title)}, ${esc(k.year)}">
+      <span class="thumb"><img src="certs/${esc(k.file)}-thumb.jpg" alt="" loading="lazy"></span>
+      <span class="item-name">${esc(k.name)}</span><span class="item-year">${esc(k.year)}</span></button>`).join('');
+  function showItem(i) {
+    vAt = (i + KEY_ITEMS.length) % KEY_ITEMS.length;
+    const k = KEY_ITEMS[vAt];
+    vImg.src = `certs/${k.file}.jpg`;
+    vImg.alt = `Certificate: ${k.title}`;
+    vCap.textContent = `${k.title} · ${k.year}`;
+    vCount.textContent = `${vAt + 1} / ${KEY_ITEMS.length}`;
+  }
+  function openViewer(i) {
+    if (i < 0) return;
+    showItem(i);
+    if (typeof viewer.showModal === 'function') { if (!viewer.open) viewer.showModal(); } else viewer.setAttribute('open', '');
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.item, .cert-btn');
+    if (t) openViewer(t.classList.contains('item') ? +t.dataset.i : KEY_ITEMS.findIndex(k => k.file === t.dataset.cert));
+  });
+  $('#viewer-prev').addEventListener('click', () => showItem(vAt - 1));
+  $('#viewer-next').addEventListener('click', () => showItem(vAt + 1));
+  $('#viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showItem(vAt - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); showItem(vAt + 1); }
+  });
+  viewer.addEventListener('click', e => {           // a click on the dimmed backdrop closes it
+    if (e.target !== viewer) return;
+    const r = viewer.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+  });
 
   /* =====================================================================
      HEXAGON STATUS CHART (SVG)
